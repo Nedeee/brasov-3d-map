@@ -48,6 +48,15 @@ button {
 
   &:active {
     background: rgba(94, 234, 212, 0.28);
+
+    app-icon,
+    .needle {
+      transform: scale(0.9);
+    }
+  }
+
+  app-icon {
+    transition: transform var(--dur-instant) var(--ease-out);
   }
 
   &:focus-visible {

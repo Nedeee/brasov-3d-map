@@ -25,7 +25,7 @@ import type {
   Marker,
   Popup,
 } from 'maplibre-gl';
-import { CAMERA_LIMITS, INITIAL_VIEW, SELECT_ZOOM, TILT_PITCH } from '../config';
+import { CAMERA_LIMITS, INITIAL_VIEW, INTRO_VIEW, SELECT_ZOOM, TILT_PITCH } from '../config';
 import { I18nService } from '../core/i18n.service';
 import { DURATION, POPUP_START_SHARE, cameraTravelMs } from '../core/motion';
 import { MotionService } from '../core/motion.service';
@@ -98,6 +98,8 @@ export class MapComponent implements OnDestroy {
   private readyTimer?: ReturnType<typeof setTimeout>;
   private hovered: Place | null = null;
   private destroyed = false;
+  /** The opening glide plays once per page load, and never for visitors who asked for reduced motion. */
+  private intro = !this.motion.reduced();
 
   constructor() {
     afterNextRender(() => void this.init());
@@ -141,9 +143,9 @@ export class MapComponent implements OnDestroy {
         container: this.container().nativeElement,
         style: buildMapStyle(readMapPalette(), this.i18n.lang()),
         center: INITIAL_VIEW.center,
-        zoom: INITIAL_VIEW.zoom,
-        pitch: INITIAL_VIEW.pitch,
-        bearing: INITIAL_VIEW.bearing,
+        zoom: this.intro ? INTRO_VIEW.zoom : INITIAL_VIEW.zoom,
+        pitch: this.intro ? INTRO_VIEW.pitch : INITIAL_VIEW.pitch,
+        bearing: this.intro ? INTRO_VIEW.bearing : INITIAL_VIEW.bearing,
         minZoom: CAMERA_LIMITS.minZoom,
         maxZoom: CAMERA_LIMITS.maxZoom,
         maxPitch: CAMERA_LIMITS.maxPitch,
@@ -173,7 +175,19 @@ export class MapComponent implements OnDestroy {
     if (this.status() !== 'loading' || this.destroyed) return;
     clearTimeout(this.readyTimer);
     this.status.set('ready');
+    this.playIntro();
     this.refreshHighlight();
+  }
+
+  private playIntro(): void {
+    const map = this.map;
+    if (!map || !this.intro) return;
+    this.intro = false;
+    map.easeTo({
+      ...INITIAL_VIEW,
+      duration: this.ms(DURATION.cameraIntro),
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+    });
   }
 
   private fail(): void {
@@ -311,9 +325,14 @@ export class MapComponent implements OnDestroy {
     if (!map || !lib) return;
     const spread = computeSpread(places);
     const lang = this.i18n.lang();
+    let arrival = 0;
     for (const place of places) {
       if (this.pins.has(place.slug)) continue;
       const pin = createPin(place, spread.get(place.slug) ?? 0);
+      pin.button.style.setProperty(
+        '--enter-delay',
+        `${this.ms(arrival++ * DURATION.pinStagger)}ms`,
+      );
       pin.setLabel(place.name[lang]);
       pin.button.addEventListener('click', (event) => {
         event.stopPropagation();

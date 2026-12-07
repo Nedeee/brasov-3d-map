@@ -4,6 +4,12 @@ All notable changes are listed per milestone release. Format: [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-07 (M5 Motion and polish)
+
+### Added
+- Opening glide, staggered pin entrance and press feedback.
+- Unit tests that prove reduced motion and theme follow the system live.
+
 ## [0.4.0] - 2026-12-07 (M3 Map core, M4 Places experience)
 
 ### Added

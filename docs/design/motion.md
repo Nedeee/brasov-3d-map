@@ -106,6 +106,8 @@ move. Focus returns to the pin that opened the popup.
 
 | Element | Motion | Duration / easing | Reduced motion |
 |---|---|---|---|
+| Opening glide | Once per page load the camera settles from a tilted, slightly closer view (zoom 12.4, 48°, -14°) into the top-down overview | 1600 ms, ease-out (cubic) | None: the map opens in the overview |
+| Pins arrive | Each pin fades in and drops 10 px, staggered by 28 ms | `base` ease-out | Instant |
 | Pin hover / focus | Scale ×1.2, raised | `fast`, ease-out | Instant |
 | Pin active ring | Pulses 3 times, then rests as a static ring | 1.6 s per cycle | Static ring only |
 | Tooltip | Fade in | `instant` | Instant |
@@ -130,6 +132,13 @@ move. Focus returns to the pin that opened the popup.
    anchored by its tip and its heading, and the loading state is also written as text.
 4. **Verified, not assumed.** Playwright emulates `prefers-reduced-motion` and checks that no transition or
    animation runs (M7).
+
+## Added in M5 (implementation notes)
+
+- **Opening glide** is the one move that is not triggered by the user, so it may exceed the one-second rule; it plays
+  once, is skipped under reduced motion, and the view it ends on is exactly the specified top-down overview.
+- **Press feedback**: control icons scale to 0.9 for `instant` while pressed.
+- **Live reduced motion**: the CSS tokens react to the media query, and the camera code reads `MotionService.ms()` at the moment of use. Unit tests cover both services.
 
 ## Consequences and open items
 
