@@ -1,0 +1,56 @@
+<section id="places-panel" class="panel" [attr.aria-label]="i18n.t('list.title')">
+  <header>
+    <h2>{{ i18n.t('list.title') }}</h2>
+    <button
+      type="button"
+      class="close"
+      (click)="closed.emit()"
+      [attr.aria-label]="i18n.t('list.close')"
+      [title]="i18n.t('list.close')"
+    >
+      <app-icon [node]="closeIcon" [size]="18" />
+    </button>
+  </header>
+
+  <div class="chips" role="group" [attr.aria-label]="i18n.t('list.filter')">
+    <button
+      type="button"
+      [attr.aria-pressed]="filter.category() === null"
+      (click)="filter.set(null)"
+    >
+      {{ i18n.t('list.all') }}
+    </button>
+    @for (category of categories; track category) {
+      <button
+        type="button"
+        [class]="'cat-' + category"
+        [attr.aria-pressed]="filter.category() === category"
+        (click)="filter.set(category)"
+      >
+        <app-icon [node]="icons[category]" [size]="14" />
+        {{ i18n.category(category) }}
+      </button>
+    }
+  </div>
+
+  <p class="count" role="status">{{ items().length }} {{ i18n.t('list.count') }}</p>
+
+  <ul>
+    @for (item of items(); track item.place.slug) {
+      <li>
+        <button
+          type="button"
+          [class]="'item cat-' + item.place.category"
+          [attr.aria-current]="selection.selected() === item.place.slug ? 'true' : null"
+          (click)="pick(item.place.slug, $event)"
+        >
+          <span class="swatch"><app-icon [node]="icons[item.place.category]" [size]="14" /></span>
+          <span class="text">
+            <span class="name">{{ item.name }}</span>
+            <span class="kind">{{ i18n.category(item.place.category) }}</span>
+          </span>
+        </button>
+      </li>
+    }
+  </ul>
+</section>

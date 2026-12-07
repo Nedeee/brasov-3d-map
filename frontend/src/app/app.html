@@ -8,6 +8,19 @@
   </div>
 
   <div class="switches">
+    @if (places.state() === 'ready') {
+      <button
+        #listToggle
+        type="button"
+        class="list-toggle"
+        [attr.aria-expanded]="listOpen()"
+        aria-controls="places-panel"
+        (click)="toggleList()"
+      >
+        <app-icon [node]="listIcon" [size]="16" />
+        <span class="label">{{ i18n.t('list.title') }}</span>
+      </button>
+    }
     <div class="segmented" role="group" [attr.aria-label]="i18n.t('theme.label')">
       @for (option of themes; track option.value) {
         <button
@@ -37,22 +50,22 @@
 </header>
 
 <main class="stage">
-  @switch (places.state()) {
-    @case ('ready') {
-      <app-map />
+  <!-- The map starts at once, in parallel with the places request; pins appear when the data arrives. -->
+  <app-map />
+  @if (places.state() === 'ready') {
+    @if (listOpen()) {
+      <app-places-list (closed)="closeList()" (picked)="onPicked()" />
     }
-    @case ('error') {
-      <div class="status" role="alert">
-        <h2>{{ i18n.t('error.title') }}</h2>
-        <p>{{ i18n.t('error.hint') }}</p>
-        <button type="button" (click)="places.load()">{{ i18n.t('error.retry') }}</button>
-      </div>
-    }
-    @default {
-      <div class="status" role="status">
-        <span class="spinner" aria-hidden="true"></span>
-        <p>{{ i18n.t('loading') }}</p>
-      </div>
-    }
+  } @else if (places.state() === 'error') {
+    <div class="status" role="alert">
+      <h2>{{ i18n.t('error.title') }}</h2>
+      <p>{{ i18n.t('error.hint') }}</p>
+      <button type="button" (click)="places.load()">{{ i18n.t('error.retry') }}</button>
+    </div>
+  } @else {
+    <div class="status" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      <p>{{ i18n.t('loading') }}</p>
+    </div>
   }
 </main>

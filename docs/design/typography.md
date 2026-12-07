@@ -15,7 +15,7 @@ Sizes come from a seven-step scale in tokens (`--text-micro` to `--text-xl`).
 | Question | Answer |
 |---|---|
 | Romanian support | The Latin-ext subset covers U+0100 to U+02BA, which includes the comma-below letters Ș ș Ț ț. Checked in the shipped stylesheet. |
-| Performance | A variable font is one file per subset: Latin 48 kB and Latin-ext 85 kB (measured in the package). Both are always used, because the title "Brașov" needs a Latin-ext letter, so the cost is about 133 kB, loaded with `font-display: swap`. No render-blocking third-party request. |
+| Performance | The shipped font is a **subset** built by `tools/subset_font.py`: Basic Latin, Latin-1, a few punctuation marks and the Romanian letters. Two variable-font files, 33.6 kB and 3.1 kB (36.7 kB), against 133 kB for the full Latin and Latin-ext files (a 72% saving), loaded with `font-display: swap` and preloaded. No render-blocking third-party request. |
 | Privacy | Self-hosted: no visitor data goes to a font CDN (Google Fonts), which suits a tourist-facing app. |
 | Legibility on a phone | Inter was designed for screens; tall x-height, open apertures, clear numerals for opening hours. |
 | Identity | A neutral sans lets the map and the colours carry the personality. Monospace micro-labels (uppercase, wide tracking) keep the "instrument" voice from v1 at almost no cost. |
@@ -26,7 +26,7 @@ Sizes come from a seven-step scale in tokens (`--text-micro` to `--text-xl`).
 |---|---|---|
 | System font stack only | Zero download | Looks different on every device; Romanian diacritics quality varies |
 | Inter, Google Fonts CDN | Easy | Third-party request, privacy and performance cost |
-| **Inter, self-hosted (chosen)** | Consistent, private, one family | About 133 kB of font files (both subsets) |
+| **Inter, self-hosted and subset (chosen)** | Consistent, private, one family, 37 kB | A small build step to regenerate the subset |
 | Two web fonts (sans + mono) | Strongest "control room" look | Extra weight for text that is under 20 characters on screen |
 
 ## Scale
@@ -49,7 +49,7 @@ setting scales the whole interface.
 
 ## Open items
 
-- **Font weight budget (M6):** subsetting Inter to the glyphs actually used could cut the 133 kB sharply; decide with the Lighthouse budget (#31).
+- **Adding a language or new glyphs** means extending the unicode ranges in `tools/subset_font.py` and in `frontend/src/styles/_fonts.scss`, then re-running the script.
 - **Romanian rendering check on a real device** (phone and laptop) belongs to the M4 review of the popup.
 - **Weights:** 400 for text, 500 for emphasis, 650 for the brand title only. A variable font makes the
   intermediate weight free.
