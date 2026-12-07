@@ -2,7 +2,7 @@
 
 - **Status:** Accepted, provisional values (to be confirmed against the real map in M3)
 - **Date:** 2026-12-07
-- **Milestone / issues:** M1 · #7 colour system, #8 category identification beyond colour
+- **Milestone / issues:** M1 · #8 colour system, #9 category identification beyond colour
 - **Validated by:** [`tools/palette_check.py`](../../tools/palette_check.py)
 
 ## Decision in one paragraph
@@ -110,7 +110,7 @@ python tools/palette_check.py     # exit code 1 if a rule fails
 Seven categories cannot all be separated by hue for every viewer, and the numbers above show it (even the
 optimised palette stays near ΔE 17 in the worst mode). So colour is **redundant** information:
 the pictogram is the primary category cue and the popup also names the category in text.
-The pictogram set is decided in issue #8 and must be legible at the smallest pin size.
+The pictogram set is decided in issue #9 and must be legible at the smallest pin size.
 
 ## Consequences and open items
 
@@ -120,7 +120,7 @@ The pictogram set is decided in issue #8 and must be legible at the smallest pin
   transport and culture by day, and religion and education at night, fall below 3 : 1), so the ring is part of
   the pin design, not decoration.
 - **Building highlight** needs more than a fill: a candidate teal (`#0d9488`) on tall buildings is only about
-  1.7 : 1. M4 adds an outline or pulse (issue #21).
+  1.7 : 1. M4 adds an outline or pulse (issue #22).
 - **Theme switching:** follow `prefers-color-scheme` first; whether to add a manual toggle is open (decide in M4).
 - **Provisional until M3:** values were validated against flat swatches. They must be re-checked on the real
   rendered map (roads, hillshade, sky) before this document is marked final.
