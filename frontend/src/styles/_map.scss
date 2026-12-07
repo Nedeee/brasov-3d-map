@@ -228,6 +228,9 @@
 
   a {
     color: var(--text);
+    // Links must not rely on colour alone to stand out from the surrounding text (WCAG 1.4.1).
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .maplibregl-ctrl-attrib-button {

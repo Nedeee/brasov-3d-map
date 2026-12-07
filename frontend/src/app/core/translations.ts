@@ -17,7 +17,7 @@ const en = {
   'controls.zoomIn': 'Zoom in',
   'controls.zoomOut': 'Zoom out',
   'controls.tilt3d': 'Tilt to 3D view',
-  'controls.tilt2d': 'Back to top-down view',
+  'controls.tilt2d': 'Back to 2D top-down view',
   'controls.rotateLeft': 'Rotate left',
   'controls.rotateRight': 'Rotate right',
   'controls.resetNorth': 'Reset north',
@@ -43,6 +43,7 @@ const en = {
   'list.close': 'Hide the list of places',
   'list.all': 'All',
   'list.count': 'places',
+  'list.filter': 'Filter by category',
   'map.label': 'Interactive map of Brașov',
 } as const;
 
@@ -65,7 +66,7 @@ const ro: Record<TranslationKey, string> = {
   'controls.zoomIn': 'Mărește',
   'controls.zoomOut': 'Micșorează',
   'controls.tilt3d': 'Înclină în vedere 3D',
-  'controls.tilt2d': 'Înapoi la vederea de sus',
+  'controls.tilt2d': 'Înapoi la vederea 2D de sus',
   'controls.rotateLeft': 'Rotește la stânga',
   'controls.rotateRight': 'Rotește la dreapta',
   'controls.resetNorth': 'Orientează spre nord',
@@ -91,6 +92,7 @@ const ro: Record<TranslationKey, string> = {
   'list.close': 'Ascunde lista de locuri',
   'list.all': 'Toate',
   'list.count': 'locuri',
+  'list.filter': 'Filtrează după categorie',
   'map.label': 'Hartă interactivă a Brașovului',
 };
 

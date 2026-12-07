@@ -4,6 +4,19 @@ All notable changes are listed per milestone release. Format: [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-07 (M6 Accessibility and performance)
+
+### Added
+- Places list with category filter, focus management, named popup dialog.
+- Playwright end-to-end suite (desktop and phone) with axe-core accessibility checks; Lighthouse budget script.
+- `docs/accessibility.md` and `docs/performance.md`.
+
+### Changed
+- The map starts in parallel with the places request; fonts are subset (133 kB to 36.7 kB); preconnect to tile hosts.
+
+### Fixed
+- Attribution links are underlined; the 2D/3D button's accessible name contains its visible text.
+
 ## [0.5.0] - 2026-12-07 (M5 Motion and polish)
 
 ### Added

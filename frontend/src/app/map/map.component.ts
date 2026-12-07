@@ -31,6 +31,7 @@ import { DURATION, POPUP_START_SHARE, cameraTravelMs } from '../core/motion';
 import { MotionService } from '../core/motion.service';
 import { ThemeService } from '../core/theme.service';
 import type { Place } from '../models/place';
+import { FilterService } from '../places/filter.service';
 import { PlacesService } from '../places/places.service';
 import { SelectionService } from '../places/selection.service';
 import { computeSpread, pointInGeometry, polygonContaining } from './geo';
@@ -74,6 +75,7 @@ export class MapComponent implements OnDestroy {
   private readonly motion = inject(MotionService);
   private readonly placesService = inject(PlacesService);
   private readonly selection = inject(SelectionService);
+  private readonly filter = inject(FilterService);
   private readonly appRef = inject(ApplicationRef);
   private readonly injector = inject(EnvironmentInjector);
 
@@ -115,6 +117,10 @@ export class MapComponent implements OnDestroy {
     effect(() => {
       const places = this.placesService.places();
       untracked(() => this.syncPins(places));
+    });
+    effect(() => {
+      this.filter.category();
+      untracked(() => this.applyFilter());
     });
     effect(() => {
       const slug = this.selection.selected();
@@ -174,6 +180,7 @@ export class MapComponent implements OnDestroy {
   private ready(): void {
     if (this.status() !== 'loading' || this.destroyed) return;
     clearTimeout(this.readyTimer);
+    performance.mark('map-ready');
     this.status.set('ready');
     this.playIntro();
     this.refreshHighlight();
@@ -336,7 +343,7 @@ export class MapComponent implements OnDestroy {
       pin.setLabel(place.name[lang]);
       pin.button.addEventListener('click', (event) => {
         event.stopPropagation();
-        this.selection.select(place.slug);
+        this.selection.select(place.slug, pin.button);
       });
       pin.button.addEventListener('mouseenter', () => this.hover(place));
       pin.button.addEventListener('mouseleave', () => this.hover(null));
@@ -350,7 +357,16 @@ export class MapComponent implements OnDestroy {
         .addTo(map);
       this.pins.set(place.slug, { marker, pin });
     }
+    this.applyFilter();
     this.onMove();
+  }
+
+  /** Hides the pins of places that the category filter excludes. */
+  private applyFilter(): void {
+    for (const place of this.placesService.places()) {
+      const pin = this.pins.get(place.slug);
+      if (pin) pin.pin.element.style.display = this.filter.matches(place) ? '' : 'none';
+    }
   }
 
   /** Tabbing to a pin outside the view pans the map to it, so keyboard users never lose their place. */
@@ -413,6 +429,7 @@ export class MapComponent implements OnDestroy {
       closeButton: false,
       closeOnClick: false,
       closeOnMove: false,
+      focusAfterOpen: false,
       maxWidth: 'none',
       className: 'place-popup',
       offset: this.popupOffset(),
@@ -421,6 +438,11 @@ export class MapComponent implements OnDestroy {
       .setDOMContent(ref.location.nativeElement)
       .addTo(map);
     this.shown = { slug: place.slug, popup, ref };
+    // Focus the dialog itself (not its first button) so a screen reader announces the place before the controls.
+    const content = ref.location.nativeElement as HTMLElement;
+    queueMicrotask(() =>
+      content.querySelector<HTMLElement>('.card')?.focus({ preventScroll: true }),
+    );
     this.fitPopup();
     this.refreshHighlight();
   }
@@ -444,7 +466,12 @@ export class MapComponent implements OnDestroy {
       shown.ref.destroy();
     }, fade);
     if (!replacing && (keepFocus || document.activeElement === document.body)) {
-      this.pins.get(shown.slug)?.pin.button.focus({ preventScroll: true });
+      const origin = this.selection.origin;
+      const target =
+        origin?.isConnected && origin.offsetParent !== null
+          ? origin
+          : this.pins.get(shown.slug)?.pin.button;
+      target?.focus({ preventScroll: true });
     }
   }
 

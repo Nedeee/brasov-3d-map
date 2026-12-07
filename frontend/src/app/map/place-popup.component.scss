@@ -1,5 +1,6 @@
 .card {
   position: relative;
+  outline: none; // focused programmatically so a screen reader announces the dialog; its buttons show the focus ring
   padding: var(--space-4);
   color: var(--text);
   background: var(--panel);
