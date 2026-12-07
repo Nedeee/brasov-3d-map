@@ -5,6 +5,7 @@ All notable changes are listed per milestone release. Format: [Keep a Changelog]
 ## [Unreleased]
 
 ### Added
+- Motion principles (`docs/design/motion.md`): duration and easing tokens, select-a-place choreography, live reduced-motion policy.
 - Colour system for day and night themes (`docs/design/colour.md`) and a validator, `tools/palette_check.py`, run in CI.
 
 ## [0.0.1] - 2026-12-07 (M0 Foundations)

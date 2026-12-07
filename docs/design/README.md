@@ -7,5 +7,5 @@ milestone M1 onwards; every entry lists the decision, the alternatives, the reas
 |---|---|---|
 | [`colour.md`](colour.md) | Palette, contrast ratios, colour-blind safety, category colours | M1 (accepted, provisional until M3) |
 | `tokens.md` | Spacing, radii, elevation, typography scale | M1 |
-| `motion.md` | Easing, durations, choreography, reduced-motion behaviour | M1 / M5 |
+| [`motion.md`](motion.md) | Easing, durations, choreography, reduced-motion behaviour | M1 (accepted, provisional until M5) |
 | `rationale.md` | Cross-cutting decisions and trade-offs | ongoing |
