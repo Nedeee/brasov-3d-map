@@ -1,6 +1,6 @@
 # Brașov 3D Map — Product & Technical Specification
 
-> Version 1.0 · Status: implemented and reviewed · Document describes the application **as built**.
+> Status: requirements baseline (see [`as-built.md`](as-built.md) for what exists now).
 > University project for a UI/UX course. Graded on UI/UX design quality and the rationale behind it.
 
 ---

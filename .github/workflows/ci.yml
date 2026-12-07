@@ -18,14 +18,14 @@ jobs:
 
       - name: Required files exist
         run: |
-          for f in README.md CLAUDE.md CHANGELOG.md docs/spec/v1-original.md .editorconfig .gitattributes; do
+          for f in README.md CLAUDE.md CHANGELOG.md docs/spec/requirements.md .editorconfig .gitattributes; do
             test -f "$f" || { echo "::error::Missing $f"; exit 1; }
           done
 
       - name: No cedilla Romanian diacritics (use comma-below ș/ț)
         run: |
           # U+015E/U+015F (S-cedilla) and U+0162/U+0163 (T-cedilla), written as escapes so this file doesn't match itself
-          if LC_ALL=C.UTF-8 grep -rInP --exclude-dir=.git --exclude-dir=node_modules --exclude=v1-original.md '[\x{015E}\x{015F}\x{0162}\x{0163}]' . ; then
+          if LC_ALL=C.UTF-8 grep -rInP --exclude-dir=.git --exclude-dir=node_modules --exclude=requirements.md '[\x{015E}\x{015F}\x{0162}\x{0163}]' . ; then
             echo "::error::Found cedilla diacritics; use ș/ț/Ș/Ț"; exit 1
           fi
 

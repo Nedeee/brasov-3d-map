@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=0.27cm,y=1cm,font=\sffamily\small]
+\foreach \v in {0,5,10,15,20,25,30}{
+  \draw[rule,line width=0.4pt] (\v,0.55) -- (\v,-3.05);
+  \node[font=\sffamily\scriptsize,color=muted,anchor=north] at (\v,-3.05) {\v};}
+\node[font=\sffamily\scriptsize,color=muted,anchor=north] at (15,-3.55) {distanța de culoare $\Delta E$ între cele mai apropiate două categorii (cel mai defavorabil mod de daltonism)};
+\draw[warn,dashed,line width=0.9pt] (15,0.65) -- (15,-3.05);
+\node[font=\sffamily\scriptsize,color=warn,anchor=south] at (15,0.65) {prag R4: $\Delta E\geq15$};
+\fill[muted] (0,0) rectangle (3.5,-0.6);          \node[anchor=west] at (3.9,-0.3) {\textbf{3,5}};
+\node[anchor=east,align=right] at (-0.4,-0.3) {Paleta inițială};
+\fill[teal] (0,-1.1) rectangle (16.6,-1.7);       \node[anchor=west] at (17.0,-1.4) {\textbf{16,6}};
+\node[anchor=east,align=right] at (-0.4,-1.4) {Paleta finală, zi\\[-2pt]\scriptsize\color{muted}protanopie};
+\fill[navy] (0,-2.2) rectangle (19.3,-2.8);       \node[anchor=west] at (19.7,-2.5) {\textbf{19,3}};
+\node[anchor=east,align=right] at (-0.4,-2.5) {Paleta finală, noapte\\[-2pt]\scriptsize\color{muted}deuteranopie};
+\end{tikzpicture}

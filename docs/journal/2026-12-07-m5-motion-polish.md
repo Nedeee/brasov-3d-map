@@ -9,7 +9,7 @@
 - The select choreography (popup at 70% of the camera travel) was delivered with M4 and is documented in `motion.md`.
 
 ## Decisions
-The opening glide is an addition beyond the v1 spec: it gives the first second of the app some character without
+The opening glide is an addition beyond the requirements baseline: it gives the first second of the app some character without
 changing where the user ends up. It is removable in one line (`intro` in `map.component.ts`) if it feels like too much.
 
 ## Next

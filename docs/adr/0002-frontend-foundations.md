@@ -4,7 +4,7 @@
 - **Date:** 2026-12-07
 
 ## Context
-The frontend is rebuilt from zero. The v1 gaps that this decision addresses: a hard-coded API URL, a large
+The frontend foundations must avoid three common problems: a hard-coded API URL, a large
 initial bundle, and colour, motion and type values scattered through components.
 
 ## Decisions

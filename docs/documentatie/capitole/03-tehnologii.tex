@@ -1,0 +1,41 @@
+\section{Limbaje și tehnologii folosite}
+
+Setul de tehnologii este impus în mare parte de cerințele cursului (Angular, MapLibre GL JS, Django). Versiunile sunt cele din fișierele de dependențe ale proiectului și sunt mai noi decât o parte din documentația disponibilă; de aceea, pentru API-uri s-a folosit documentația oficială.
+
+\begin{table}[htbp]
+\centering
+\caption{Tehnologiile folosite și rolul lor.}\label{tab:tehnologii}
+\small
+\begin{tabularx}{\tw}{@{}L{2.4cm}L{3.5cm}Y@{}}
+\toprule
+\rowcolor{navy}\th{Zonă} & \th{Tehnologie} & \th{Rol în proiect}\\
+\midrule
+\textbf{Frontend} & Angular 22 (TypeScript 6) & Interfața: componente standalone, signals, zoneless, OnPush.\\
+\rowa & MapLibre GL JS 6 & Harta 3D: clădiri extrudate, relief, camera; încărcat la cerere.\\
+& Lucide & Pictogramele categoriilor (doar cele șapte folosite sunt incluse în pachet).\\
+\rowa & Inter (font variabil) & Textul interfeței; găzduit local și redus la glifele folosite (133~kB $\rightarrow$ 36,7~kB), cu ș și ț verificate.\\
+& SCSS, proprietăți CSS & Token-uri de design, teme zi și noapte, mișcare.\\
+\midrule
+\textbf{Backend} & Python 3.12, Django 6 & API JSON doar pentru citire, comandă de încărcare a datelor.\\
+\rowa & SQLite / PostgreSQL & Baza de date: SQLite implicit, PostgreSQL prin variabile de mediu.\\
+\midrule
+\textbf{Calitate} & Vitest, Playwright & Teste unitare și teste end-to-end (desktop și telefon).\\
+\rowa & axe-core, Lighthouse & Verificare automată a accesibilității și a performanței.\\
+& ESLint, Prettier, ruff & Verificare și formatare a codului (TypeScript și Python).\\
+\rowa & \cod{palette_check.py} & Validatorul regulilor de culoare (contrast, daltonism); rulează în CI.\\
+\midrule
+\textbf{Livrare} & Git, GitHub, GitHub Actions & Versionare, pull request-uri, verificări automate la fiecare modificare.\\
+\rowa & Dependabot & Actualizarea dependențelor npm, pip și a acțiunilor GitHub.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Mediu de dezvoltare.} Pentru frontend se recomandă Node.js 24 LTS (sunt acceptate 22.22.3+, 24.15+ și 26+); pentru backend, Python 3.12 sau mai nou. Aplicația are nevoie de acces la internet, fiindcă harta și relieful sunt transmise în flux de la furnizorii externi.
+
+\textbf{Comenzi uzuale.}
+\begin{itemize}
+  \item \textbf{Frontend} (în \fisier{frontend}): \cod{npm start} pornește serverul de dezvoltare pe portul 4200, cu proxy către API.
+  \item \textbf{Backend} (în \fisier{backend}): \cod{python manage.py runserver} pornește API-ul pe portul 8000.
+  \item \textbf{Teste:} \cod{npx ng test} (unitare), \cod{npx playwright test} (end-to-end și accesibilitate), \cod{python manage.py test} (backend).
+  \item \textbf{Reguli de culoare:} \cod{python tools/palette_check.py}.
+\end{itemize}

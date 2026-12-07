@@ -18,7 +18,7 @@ Sizes come from a seven-step scale in tokens (`--text-micro` to `--text-xl`).
 | Performance | The shipped font is a **subset** built by `tools/subset_font.py`: Basic Latin, Latin-1, a few punctuation marks and the Romanian letters. Two variable-font files, 33.6 kB and 3.1 kB (36.7 kB), against 133 kB for the full Latin and Latin-ext files (a 72% saving), loaded with `font-display: swap` and preloaded. No render-blocking third-party request. |
 | Privacy | Self-hosted: no visitor data goes to a font CDN (Google Fonts), which suits a tourist-facing app. |
 | Legibility on a phone | Inter was designed for screens; tall x-height, open apertures, clear numerals for opening hours. |
-| Identity | A neutral sans lets the map and the colours carry the personality. Monospace micro-labels (uppercase, wide tracking) keep the "instrument" voice from v1 at almost no cost. |
+| Identity | A neutral sans lets the map and the colours carry the personality. Monospace micro-labels (uppercase, wide tracking) keep the "instrument" voice at almost no cost. |
 
 ## Options considered
 

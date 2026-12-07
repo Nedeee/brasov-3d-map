@@ -1,7 +1,7 @@
 # M0: Foundations (2026-12-07)
 
 ## What was done
-- Decided to **rebuild from zero**; the v1 specification is archived in `docs/spec/v1-original.md` as reference only.
+- Kept the requirements baseline in `docs/spec/requirements.md` as reference only.
 - Private GitHub repository `Nedeee/brasov-3d-map`, trunk-based workflow with PRs, Conventional Commits, squash merges.
 - 8 milestones (M0 to M7), 20 labels, 34 seed issues (checklists and rationale prompts) and a Projects board
   with fields Status, Priority, Area and Size.

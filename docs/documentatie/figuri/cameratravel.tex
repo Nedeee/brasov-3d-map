@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=0.0034cm,y=0.0036cm,font=\sffamily\scriptsize]
+\draw[rule,line width=0.4pt] (0,0) rectangle (1400,1100);
+\foreach \y in {500,1000}{\draw[rule,line width=0.3pt] (0,\y) -- (1400,\y);\node[anchor=east,color=muted] at (-30,\y) {\y};}
+\foreach \x in {0,400,800,1200}{\node[anchor=north,color=muted] at (\x,-30) {\x};}
+\draw[teal,line width=1.6pt] (0,500) -- (200,500) -- (1200,1000) -- (1400,1000);
+\node[anchor=north,color=muted] at (700,-170) {distanța pe ecran (px)};
+\node[anchor=south,rotate=90,color=muted] at (-190,550) {durată (ms)};
+\node[color=teal,anchor=north west,font=\sffamily\scriptsize] at (330,530) {$400+0{,}5\cdot d$};
+\fill[navy] (200,500) circle (22);\fill[navy] (1200,1000) circle (22);
+\end{tikzpicture}

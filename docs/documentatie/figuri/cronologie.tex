@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=0.0112cm,y=1cm,font=\sffamily\small]
+\def\D{1000}
+\foreach \t/\l in {0/{$t=0$},700/{$t=0{,}7\,D$},1000/{$t=D$}}{
+  \draw[rule,line width=0.4pt] (\t,0.6) -- (\t,-4.1);
+  \node[anchor=south,font=\sffamily\scriptsize,color=muted] at (\t,0.6) {\l};}
+\draw[warn,dashed,line width=0.9pt] (700,0.6) -- (700,-4.1);
+% rânduri
+\node[anchor=east,align=right] at (-30,-0.2) {Camera};
+\fill[navy] (0,0.05) rectangle (1000,-0.45); \node[anchor=center,color=white,font=\sffamily\scriptsize] at (500,-0.2) {zbor, $D$ (500\textendash1000 ms), \texttt{ease-out}};
+\node[anchor=east,align=right] at (-30,-1.1) {Pinul nou};
+\fill[teal] (0,-0.85) rectangle (160,-1.35); \node[anchor=west,color=teal,font=\sffamily\scriptsize] at (180,-1.1) {ridicare $\times1{,}25$ (\texttt{fast}, 160 ms)};
+\node[anchor=east,align=right] at (-30,-2.0) {Popup vechi};
+\fill[muted] (0,-1.75) rectangle (160,-2.25); \node[anchor=west,color=muted,font=\sffamily\scriptsize] at (180,-2.0) {dispare (\texttt{fast}, \texttt{ease-in})};
+\node[anchor=east,align=right] at (-30,-2.9) {Popup nou};
+\fill[warn] (700,-2.65) rectangle (940,-3.15); \node[anchor=east,color=warn,font=\sffamily\scriptsize] at (680,-2.9) {apariție (\texttt{base}, 240 ms)};
+\node[anchor=east,align=right] at (-30,-3.8) {Evidențiere};
+\fill[tealline] (1000,-3.55) rectangle (1090,-4.05); \node[anchor=east,color=muted,font=\sffamily\scriptsize] at (980,-3.8) {clădirea se reactualizează};
+\end{tikzpicture}

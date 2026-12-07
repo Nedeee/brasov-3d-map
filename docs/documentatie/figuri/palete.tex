@@ -1,0 +1,22 @@
+\begin{tikzpicture}[
+  row/.style={font=\sffamily\small,anchor=west},
+  hex/.style={font=\ttfamily\scriptsize,anchor=west}]
+\definecolor{landD}{HTML}{EFE9DC}\definecolor{landN}{HTML}{0D1824}
+\definecolor{lblD}{HTML}{475569}\definecolor{lblN}{HTML}{86A0B6}\definecolor{hexN}{HTML}{8DA4B8}
+\fill[landD,rounded corners=5pt] (-0.3,0.65) rectangle (6.1,-5.95);
+\node[font=\sffamily\bfseries\scriptsize,text=lblD,anchor=west] at (0,0.3) {TEMA ZI \textemdash\ fundal \texttt{\#EFE9DC}};
+\fill[landN,rounded corners=5pt] (6.5,0.65) rectangle (12.9,-5.95);
+\node[font=\sffamily\bfseries\scriptsize,text=lblN,anchor=west] at (6.8,0.3) {TEMA NOAPTE \textemdash\ fundal \texttt{\#0D1824}};
+\newcommand{\prow}[6]{% y, nume, culoare zi, hex zi, culoare noapte, hex noapte
+  \fill[#3] (0.45,#1) circle (0.27);\draw[white,line width=1.5pt] (0.45,#1) circle (0.27);
+  \node[row,text=ink] at (1.0,#1) {#2};\node[hex,text=lblD] at (3.7,#1) {\##4};
+  \fill[#5] (6.95,#1) circle (0.27);\draw[landN,line width=1.5pt] (6.95,#1) circle (0.27);
+  \node[row,text=white] at (7.5,#1) {#2};\node[hex,text=hexN] at (10.2,#1) {\##6};}
+\prow{-0.45}{Istorie}{cHistD}{741E11}{cHistN}{F19150}
+\prow{-1.25}{Religie}{cRelD}{7D169C}{cRelN}{DC47FA}
+\prow{-2.05}{Muzeu}{cMusD}{17216D}{cMusN}{5FD2F2}
+\prow{-2.85}{Natură}{cNatD}{0A7B4F}{cNatN}{9FE996}
+\prow{-3.65}{Educație}{cEduD}{A02272}{cEduN}{FA47B9}
+\prow{-4.45}{Transport}{cTraD}{D21E48}{cTraN}{F3AABB}
+\prow{-5.25}{Cultură}{cCulD}{895F0B}{cCulN}{E7E75A}
+\end{tikzpicture}
