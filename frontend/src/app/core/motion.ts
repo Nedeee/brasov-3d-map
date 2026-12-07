@@ -8,6 +8,10 @@ export const DURATION = {
   cameraTilt: 600,
   cameraMin: 500,
   cameraMax: 1000,
+  /** One-off opening glide when the map first appears (not a user-triggered move). */
+  cameraIntro: 1600,
+  /** Delay between pins entering, so they arrive as a wave instead of all at once. */
+  pinStagger: 28,
 } as const;
 
 /** Share of the camera travel after which the popup starts to enter. */

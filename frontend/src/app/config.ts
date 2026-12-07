@@ -24,3 +24,6 @@ export const TILT_PITCH = 60;
 export const TERRAIN_EXAGGERATION = 1.3;
 /** Zoom at which a selected place is framed (never zoom out on select). */
 export const SELECT_ZOOM = 16.2;
+
+/** The opening glide starts a little closer and tilted, then settles into the top-down overview. */
+export const INTRO_VIEW = { zoom: 12.4, pitch: 48, bearing: -14 };

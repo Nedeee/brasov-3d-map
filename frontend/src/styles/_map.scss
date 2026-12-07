@@ -24,6 +24,9 @@
     scale(calc(var(--pin-scale, 1) * var(--state)));
   transition: transform var(--dur-fast) var(--ease-out);
   filter: drop-shadow(0 2px 3px rgba(4, 12, 20, 0.4));
+  // Pins arrive as a short wave (the individual delay is set per pin; durations are zero under reduced motion).
+  animation: pin-enter var(--dur-base) var(--ease-out) backwards;
+  animation-delay: var(--enter-delay, 0ms);
 
   &::before {
     content: '';
@@ -127,6 +130,13 @@
 .pin:hover:not(.active) .pin-tip,
 .pin:focus-visible:not(.active) .pin-tip {
   opacity: 1;
+}
+
+@keyframes pin-enter {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+  }
 }
 
 @keyframes pin-pulse {
