@@ -1,0 +1,21 @@
+\begin{tikzpicture}[
+  box/.style={draw=navy,fill=white,rounded corners=3pt,minimum height=1.0cm,align=center,font=\sffamily\small,line width=0.7pt,inner sep=5pt},
+  ext/.style={draw=muted,dashed,fill=paper,rounded corners=3pt,minimum height=1.0cm,align=center,font=\sffamily\small,line width=0.7pt,inner sep=5pt},
+  grp/.style={draw=tealline,fill=tealsoft,rounded corners=6pt,line width=0.7pt,inner sep=9pt},
+  arr/.style={-{Stealth[length=5.5pt]},line width=0.9pt,color=navy},
+  lab/.style={font=\sffamily\scriptsize\color{muted},fill=white,inner sep=1.5pt,align=center}]
+\node[box,minimum width=4.2cm] (ng) at (0,0) {\textbf{Angular 22}\\[-1pt]\scriptsize\color{muted}interfață, liste, popup};
+\node[box,minimum width=4.2cm] (ml) at (0,-1.9) {\textbf{MapLibre GL JS}\\[-1pt]\scriptsize\color{muted}chunk încărcat la cerere};
+\begin{scope}[on background layer]
+\node[grp,fit=(ng)(ml),label={[font=\sffamily\bfseries\scriptsize,color=teal,anchor=south west,xshift=-4pt]north west:BROWSER}] (browser) {};
+\end{scope}
+\node[box,minimum width=3.3cm] (dj) at (7.0,0) {\textbf{Django 6}\\[-1pt]\scriptsize\color{muted}API JSON, doar citire};
+\node[draw=navy,fill=white,line width=0.7pt,cylinder,shape border rotate=90,aspect=0.22,minimum height=1.6cm,minimum width=2.1cm,align=center,font=\sffamily\small] (db) at (11.9,0) {\textbf{SQLite}\\[-2pt]\scriptsize\color{muted}sau PostgreSQL};
+\node[ext,minimum width=3.3cm] (ofm) at (7.0,-3.3) {\textbf{OpenFreeMap}\\[-1pt]\scriptsize\color{muted}plăci vectoriale (clădiri, drumuri)};
+\node[ext,minimum width=3.3cm] (aws) at (11.9,-3.3) {\textbf{AWS Terrarium}\\[-1pt]\scriptsize\color{muted}plăci de elevație (relief)};
+\draw[arr] (ng.east) -- node[lab,above=1pt] {\texttt{GET /api/places/}} (dj.west);
+\draw[arr] (dj.east) -- node[lab,above=1pt] {ORM} (db.west);
+\draw[arr,color=muted,dashed] (ml.east) -- ++(1.3,0) |- node[lab,pos=0.25,right=2pt] {HTTPS} (ofm.west);
+\draw[arr,color=muted,dashed] (ml.south) -- ++(0,-0.95) -- ++(0,0) |- ($(ofm.south west)+(0,-0.45)$) -| node[lab,pos=0.25,above=1pt] {HTTPS} (aws.south);
+\node[lab,anchor=north] at ($(ng.north)+(0,0.0)$) {};
+\end{tikzpicture}

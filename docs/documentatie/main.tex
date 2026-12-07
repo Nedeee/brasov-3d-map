@@ -1,0 +1,84 @@
+% !TEX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\input{preambul}
+
+% ---------- Datele de pe copertă (le modifici aici) ----------
+\newcommand{\studentul}{Nedelcu Răzvan-Daniel}
+\newcommand{\grupa}{4LF332}
+\newcommand{\coordonatorul}{Șef lucr. dr. ing. Luminița POPA}
+
+\renewcommand{\cfttoctitlefont}{\sffamily\bfseries\Large\color{navy}}
+\renewcommand{\cftloftitlefont}{\sffamily\bfseries\Large\color{navy}}
+\renewcommand{\cftlottitlefont}{\sffamily\bfseries\Large\color{navy}}
+\renewcommand{\cftaftertoctitle}{\par\vspace{-0.4em}{\color{tealline}\rule{\linewidth}{0.8pt}}}
+\renewcommand{\cftafterloftitle}{\par\vspace{-0.4em}{\color{tealline}\rule{\linewidth}{0.8pt}}}
+\renewcommand{\cftafterlottitle}{\par\vspace{-0.4em}{\color{tealline}\rule{\linewidth}{0.8pt}}}
+
+\begin{document}
+
+% ====================== COPERTA ======================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\begin{minipage}[c]{2.6cm}\raggedright\includegraphics[width=2.3cm]{img/sigla-unitbv.png}\end{minipage}%
+\hfill
+\begin{minipage}[c]{9.6cm}\centering\sffamily\small\linespread{1.25}\selectfont
+Universitatea \emph{Transilvania} din Brașov\\
+Facultatea de Inginerie Electrică și Știința Calculatoarelor\\
+Departamentul Automatică și Tehnologia Informației
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{2.6cm}\raggedleft\includegraphics[width=2.3cm]{img/sigla-iesc.png}\end{minipage}
+
+\vspace{5pt}{\color{tealline}\rule{\linewidth}{0.8pt}}
+
+\vspace{2.1cm}
+{\sffamily\bfseries\small\color{teal}\textls[220]{PROIECT LA PIU}\par}
+\vspace{0.7cm}
+{\sffamily\bfseries\fontsize{31}{36}\selectfont\color{navy}Hartă 3D interactivă\\a Brașovului\par}
+\vspace{0.55cm}
+{\sffamily\large\color{muted}Aplicație web pentru turiști\par}
+\vspace{0.15cm}
+{\sffamily\small\color{muted}Angular\ \textperiodcentered\ MapLibre GL JS\ \textperiodcentered\ Django\par}
+
+\vspace{1.3cm}
+\begin{tcolorbox}[enhanced,width=13.2cm,center,colback=white,colframe=rule,boxrule=0.6pt,arc=3pt,
+  left=0pt,right=0pt,top=0pt,bottom=0pt,boxsep=0pt,
+  drop fuzzy shadow={black!55,opacity=0.28},clip upper]
+\includegraphics[width=13.2cm]{img/04-tilt-night.png}
+\end{tcolorbox}
+
+\vfill
+{\sffamily\small\linespread{1.5}\selectfont
+\textbf{Student:} \studentul\\
+\textbf{Grupa:} \grupa\\
+\textbf{Coordonator:} \coordonatorul\par}
+\vspace{1.0cm}
+{\sffamily\bfseries\small\color{navy}\textls[120]{BRAȘOV, 2026}\par}
+\end{titlepage}
+
+% ====================== CUPRINS ======================
+\pagestyle{plain}
+\tableofcontents
+\clearpage
+\listoffigures
+\vspace{1.2em}
+\listoftables
+\vspace{1.2em}
+\lstlistoflistings
+\clearpage
+\pagestyle{fancy}
+
+% ====================== CAPITOLE ======================
+\input{capitole/01-tema}
+\input{capitole/02-arhitectura}
+\input{capitole/03-tehnologii}
+\input{capitole/04-design}
+\input{capitole/05-implementare}
+\input{capitole/06-accesibilitate}
+\input{capitole/07-performanta-securitate}
+\input{capitole/08-testare-proces}
+\input{capitole/09-concluzii}
+\input{capitole/10-bibliografie}
+
+\end{document}

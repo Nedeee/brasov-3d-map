@@ -1,0 +1,83 @@
+\section{Arhitectura aplicației}
+
+\subsection{Vedere de ansamblu}
+Aplicația are o arhitectură client–server simplă, cu separare clară între interfață și date. Interfața rulează în browser și este o aplicație Angular de tip pagină unică. Ea cere de la backend, printr-un singur apel, lista locurilor. Harta propriu-zisă este desenată în browser de MapLibre GL JS, iar plăcile hărții (clădiri, drumuri, relief) sunt descărcate direct de la furnizori externi. Backend-ul Django nu servește harta, ci doar datele curate ale obiectivelor turistice.
+
+\figtikz{arhitectura}{Arhitectura aplicației: interfața Angular cere locurile de la API-ul Django, iar MapLibre descarcă plăcile de hartă și de relief de la furnizori externi (linii întrerupte).}{Arhitectura aplicației}{fig:arhitectura}
+
+Două decizii de arhitectură merită reținute:
+\begin{itemize}
+  \item \textbf{API pe același origin.} Frontend-ul apelează \cod{/api/...}, fără adresă scrisă în cod și fără configurare CORS. În dezvoltare, fișierul \fisier{proxy.conf.json} redirecționează \cod{/api} către \cod{http://localhost:8000}; în producție, același rol îl are un reverse proxy.
+  \item \textbf{Harta se încarcă separat.} MapLibre (aproximativ 255~kB transferați) este un modul încărcat la cerere și pornește \emph{în paralel} cu cererea către API, nu după ea. Primul ecran apare astfel mai repede.
+\end{itemize}
+
+\subsection{Frontend}
+Interfața este scrisă în Angular 22, cu componente \emph{standalone}, \emph{signals}, detectare a schimbărilor fără zone (\emph{zoneless}) și strategia \emph{OnPush}. Codul este organizat pe responsabilități (tabelul~\ref{tab:frontend}).
+
+\begin{table}[htbp]
+\centering
+\caption{Organizarea codului din \texttt{frontend/src}.}\label{tab:frontend}
+\small
+\begin{tabularx}{\tw}{@{}L{3.3cm}Y@{}}
+\toprule
+\rowcolor{navy}\th{Director} & \th{Conținut}\\
+\midrule
+\cod{app/core/} & Servicii transversale: tema (zi, noapte, automat), politica de mișcare, limba (i18n), traducerile și pictogramele.\\
+\rowa \cod{app/places/} & Datele locurilor, locul selectat, filtrul pe categorii și lista accesibilă.\\
+\cod{app/map/} & Stilul hărții, camera, pinii, popup-ul și controalele hărții.\\
+\rowa \cod{app/models/} & Tipurile TypeScript ale datelor (de exemplu \cod{Place}).\\
+\cod{styles/} & Token-urile de design (culori, durate, curbe de mișcare) și stilurile de bază.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Valorile de design (culori, durate, curbe) nu sunt scrise direct în componente. Ele trăiesc într-un singur fișier de \emph{token-uri} (\cod{_tokens.scss}), expuse ca proprietăți CSS. Un test unitar compară aceste token-uri cu paleta validată, deci o culoare nu se poate „abate” neobservat de la regulile de contrast.
+
+\subsection{Backend}
+Backend-ul este o aplicație Django 6 \emph{doar pentru citire}. Are un singur model, \cod{Place}, o comandă de încărcare a datelor și două puncte de acces. Fiecare loc are descrierea și numele în ambele limbi, ca interfața să poată schimba limba fără o nouă cerere (codul~\ref{lst:model}).
+
+\begin{lstlisting}[language=Python,caption={Modelul Place (prescurtat): numele, descrierea și programul sunt păstrate în ambele limbi.},label={lst:model}]
+class Place(models.Model):
+    class Category(models.TextChoices):
+        HISTORY = 'history', 'History'
+        RELIGION = 'religion', 'Religion'
+        MUSEUM = 'museum', 'Museum'
+        NATURE = 'nature', 'Nature'
+        EDUCATION = 'education', 'Education'
+        TRANSPORT = 'transport', 'Transport'
+        CULTURE = 'culture', 'Culture'
+
+    slug = models.SlugField(unique=True)
+    category = models.CharField(max_length=20, choices=Category.choices)
+    latitude = models.FloatField()
+    longitude = models.FloatField()
+    name_en = models.CharField(max_length=120)
+    name_ro = models.CharField(max_length=120)
+    description_en = models.TextField()
+    description_ro = models.TextField()
+    address = models.CharField(max_length=160)
+    opening_hours_en = models.CharField(max_length=200, blank=True)
+    opening_hours_ro = models.CharField(max_length=200, blank=True)
+\end{lstlisting}
+
+Baza de date implicită este SQLite; pentru PostgreSQL este suficient să se definească variabilele de mediu \cod{POSTGRES_DB} (și cele asociate). Toată configurarea (cheia secretă, gazdele permise, baza de date) vine din variabile de mediu, deci în repository nu există secrete. Singurul punct de acces cu date este \cod{GET /api/places/}, iar \cod{GET /api/health/} servește monitorizarea (codul~\ref{lst:view}).
+
+\begin{lstlisting}[language=Python,caption={Vederea care servește lista locurilor: doar metode sigure (GET, HEAD) și răspuns memorat 5 minute.},label={lst:view}]
+@require_safe
+@cache_control(public=True, max_age=300)
+def place_list(request):
+    """All places with both languages, so the UI can switch language
+    without another request."""
+    return JsonResponse({'places': [p.to_dict() for p in Place.objects.all()]})
+\end{lstlisting}
+
+\subsection{Surse externe de date}
+\begin{itemize}
+  \item \textbf{OpenFreeMap} furnizează plăcile vectoriale (clădiri cu înălțimile lor, drumuri, ape, etichete), pe baza datelor OpenStreetMap (licență ODbL) și a schemei OpenMapTiles.
+  \item \textbf{AWS Terrain Tiles (Terrarium)}, derivate din proiectul Mapzen, furnizează elevația, folosită pentru relief și pentru umbrirea versanților.
+  \item Atribuirea acestor surse este afișată permanent în colțul hărții, cu legături sublinate (nu doar colorate).
+\end{itemize}
+
+\begin{nota}[Confidențialitate]
+Browserul vizitatorului cere plăcile direct de la OpenFreeMap și AWS; aceste servicii văd adresa IP și zona privită. Aplicația în sine nu trimite date personale nicăieri, nu are conturi și nu salvează decât preferințe locale (tema, limba, indiciul închis) în \cod{localStorage}.
+\end{nota}

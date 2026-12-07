@@ -1,0 +1,240 @@
+\section{Designul interfeței și justificarea lui}\label{sec:design}
+
+Fiecare decizie de mai jos urmează același drum: \textbf{evaluarea soluției de pornire} (măsurată, nu apreciată din ochi), \textbf{compararea unor opțiuni concrete}, \textbf{alegerea} și \textbf{verificarea} printr-o măsurătoare sau un test. Argumentele detaliate sunt păstrate în repository, în directorul \fisier{docs/design}.
+
+\subsection{Culoare și teme zi/noapte}
+
+\subsubsection{Problema: evaluarea paletei inițiale}
+Paleta inițială a fost măsurată cu aceleași funcții pe care le folosește validatorul proiectului: contrast WCAG~2.x, distanța de culoare $\Delta E$ în spațiul CIE~Lab și simularea daltonismului după Machado et al.~\cite{machado}. Rezultatele au arătat probleme reale (tabelul~\ref{tab:audit-culoare}).
+
+\begin{table}[htbp]
+\centering
+\caption{Evaluarea paletei inițiale.}\label{tab:audit-culoare}
+\small
+\begin{tabularx}{\tw}{@{}L{3.4cm}L{4.3cm}Y@{}}
+\toprule
+\rowcolor{navy}\th{Constatare} & \th{Valoare măsurată} & \th{Consecință}\\
+\midrule
+Pin față de clădiri înalte & contrast 1,6--2,1\,:\,1 la șase din șapte categorii (drumuri principale 1,3--1,7\,:\,1) & Pinii „dispar” peste clădiri înalte și drumuri; se cere cel puțin 3\,:\,1.\\
+\rowa Separarea categoriilor, deuteranopie & religie/muzeu $\Delta E=4$; natură/transport $\Delta E=8$ & Categoriile sunt practic identice pentru unii utilizatori.\\
+Separarea categoriilor, protanopie & cea mai apropiată pereche $\Delta E=14$ & Slabă.\\
+\rowa Aspectul hărții & uscat \texttt{\#0D1824}, parcuri \texttt{\#13331F} & Obiectivul era o hartă „naturală, realistă”, dar harta era întunecată.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Opțiunile și decizia}
+S-au comparat trei direcții: \textbf{A.} păstrarea aspectului „centru de comandă” întunecat, cu pinii reparați; \textbf{B.} o hartă de zi, cartografică, citibilă la soare; \textbf{C.} ambele teme, cu B drept implicită și A drept temă de noapte.
+
+\begin{decizie}[Decizia: C, două teme (zi și noapte)]
+Turiștii folosesc de regulă aplicația afară, la lumina zilei, unde o hartă întunecată se citește greu; de aceea tema de zi este implicită. Tema de noapte păstrează identitatea vizuală inițială și se potrivește utilizării seara. Costul (verificarea culorilor de două ori) este mic, pentru că token-urile sunt definite pe teme de la început, iar validatorul rulează pe ambele.
+\end{decizie}
+
+Figura~\ref{fig:palete} arată paleta pinilor în cele două teme, pe fundalul real al hărții, iar figura~\ref{fig:teme} compară aceeași vedere în zi și noapte. Panourile interfeței rămân întunecate în ambele teme: este o alegere deliberată, care păstrează identitatea fără a dubla paleta interfeței.
+
+\figtikz{palete}{Culorile categoriilor, pe fundalul hărții din fiecare temă. Culorile de zi sunt închise, cele de noapte sunt luminoase, deoarece separarea se face și prin luminozitate, nu doar prin nuanță.}{Culorile categoriilor în cele două teme}{fig:palete}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}
+\begin{subfigure}[t]{0.485\linewidth}\centering
+\fcolorbox{rule}{white}{\includegraphics[width=\linewidth]{img/01-overview-day.png}}
+\caption{Tema de zi}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.485\linewidth}\centering
+\fcolorbox{rule}{white}{\includegraphics[width=\linewidth]{img/02-overview-night.png}}
+\caption{Tema de noapte}
+\end{subfigure}
+\caption[Vederea de ansamblu în cele două teme]{Aceeași vedere de ansamblu în cele două teme.}\label{fig:teme}
+\end{figure}
+
+\subsubsection{Reguli care pot pica}
+Culorile nu sunt validate „din ochi”, ci de un script (\cod{tools/palette_check.py}) care rulează în integrarea continuă. Regulile sunt cele din tabelul~\ref{tab:reguli}.
+
+\begin{table}[htbp]
+\centering
+\caption{Regulile impuse de validatorul de culori.}\label{tab:reguli}
+\small
+\begin{tabularx}{\tw}{@{}L{1.0cm}Y@{}}
+\toprule
+\rowcolor{navy}\th{Regulă} & \th{Cerință}\\
+\midrule
+R1 & Text și text secundar pe panouri $\geq 4{,}5\,{:}\,1$; accentul pe panou $\geq 3\,{:}\,1$.\\
+\rowa R2 & Pictograma pe fondul pinului $\geq 4{,}5\,{:}\,1$.\\
+R3 & Pinul față de uscat, parcuri, ape și clădiri joase $\geq 3\,{:}\,1$ (clădirile înalte sunt acoperite de inelul pinului).\\
+\rowa R4 & Cea mai apropiată pereche de categorii: $\Delta E\geq 30$ pentru vedere normală și $\Delta E\geq 15$ pentru protanopie, deuteranopie și tritanopie.\\
+R5 & Parcurile, apele și clădirile joase diferă de uscat cu $\Delta E\geq 8$.\\
+\rowa R6 & Etichetele hărții pe suprafața lor $\geq 4{,}5\,{:}\,1$.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La acceptare, toate regulile trec în ambele teme. În cel mai defavorabil mod de daltonism, cea mai apropiată pereche de categorii are $\Delta E=16{,}6$ (zi, protanopie) și $\Delta E=19{,}3$ (noapte, deuteranopie), față de $3{,}5$ la paleta inițială (figura~\ref{fig:daltonism}). La prima rulare, validatorul a prins două defecte reale în tema de zi (clădiri joase prea apropiate de uscat, $\Delta E=7{,}6$, și o etichetă de apă cu contrast $4{,}47\,{:}\,1$), ambele corectate înainte de acceptare. Tocmai pentru asta există verificarea.
+
+\figtikz{daltonism}{Distanța dintre cele mai apropiate două categorii în cel mai defavorabil mod de daltonism, față de pragul impus (15).}{Distanța dintre categorii în modul daltonism}{fig:daltonism}
+
+\begin{nota}[Limite ale metodei]
+$\Delta E$ în varianta CIE76 este o distanță simplă (CIEDE2000 este mai exactă), simularea daltonismului este o aproximare, iar un contrast automat nu spune nimic despre lizibilitatea detaliilor fine. De aceea verificarea manuală la 375~px și 1440~px rămâne în lista de control a fiecărei modificări.
+\end{nota}
+
+\subsection{Pictograme și categorii}
+Analiza culorilor a arătat că șapte categorii nu pot fi separate sigur prin nuanță pentru toți utilizatorii, nici după optimizare. De aceea \textbf{pictograma este semnalul principal al categoriei, iar culoarea doar îl întărește}. Fiecare pin este o picătură umplută cu pictograma categoriei și un inel; popup-ul numește categoria și în text.
+
+\begin{table}[htbp]
+\centering
+\caption{Pictograma fiecărei categorii (set Lucide).}\label{tab:pictograme}
+\small
+\begin{tabularx}{\tw}{@{}L{3.4cm}L{4.6cm}L{1.8cm}L{1.8cm}Y@{}}
+\toprule
+\rowcolor{navy}\th{Categorie} & \th{Pictogramă (nume Lucide)} & \th{Zi} & \th{Noapte} & \\
+\midrule
+Istorie & \cod{castle} & \swatch{cHistD} & \swatch{cHistN} &\\
+\rowa Religie & \cod{church} & \swatch{cRelD} & \swatch{cRelN} &\\
+Muzeu & \cod{landmark} & \swatch{cMusD} & \swatch{cMusN} &\\
+\rowa Natură & \cod{trees} & \swatch{cNatD} & \swatch{cNatN} &\\
+Educație & \cod{graduation-cap} & \swatch{cEduD} & \swatch{cEduN} &\\
+\rowa Transport & \cod{train-front} & \swatch{cTraD} & \swatch{cTraN} &\\
+Cultură & \cod{drama} & \swatch{cCulD} & \swatch{cCulN} &\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Opțiuni comparate.} Forme abstracte (cerc, pătrat, triunghi): foarte lizibile la 12~px, dar fără sens fără legendă. \textbf{Pictograme semantice Lucide (alese):} se înțeleg singure (un castel pentru istorie, un tren pentru transport) și formează o familie coerentă (grilă de 24~px, linie de 2~px); licența ISC permite folosirea liberă. Un set desenat manual ar fi costat mult pentru același rezultat; Tabler ar fi adus același compromis, fără un avantaj aici.
+
+\begin{nota}[Punct deschis]
+Categoria „Religie” folosește pictograma unei biserici, dar setul de date conține și o sinagogă. O pictogramă neutră ar fi mai puțin specifică. Corespondența este o singură linie în \cod{categories.ts}, deci poate fi schimbată ușor după un test cu utilizatori.
+\end{nota}
+
+\subsection{Aspect și organizare}
+Ecranul urmează o regulă simplă: \textbf{harta este eroul, iar interfața plutește deasupra ei}. Nimic nu concurează cu harta pentru spațiu.
+
+\begin{table}[htbp]
+\centering
+\caption{Deciziile de organizare a ecranului.}\label{tab:aspect}
+\small
+\begin{tabularx}{\tw}{@{}L{3.5cm}Y@{}}
+\toprule
+\rowcolor{navy}\th{Decizie} & \th{Motiv}\\
+\midrule
+Harta pe tot ecranul, elementele de interfață plutitoare & Harta rămâne punctul central; nimic nu o împinge sau o acoperă permanent.\\
+\rowa Popup ancorat de locul selectat & Descrierea rămâne legată vizual de loc (vârful popup-ului arată spre pin), în loc să fie într-un panou îndepărtat.\\
+Controale în dreapta (jos, pe telefon) & Sunt la îndemâna degetului mare și nu acoperă centrul hărții.\\
+\rowa Vedere de sus implicită, înclinare la cerere & O hartă se citește mai repede de sus; adâncimea este un bonus, nu o cerință.\\
+Zborul către un loc include un decalaj & Popup-ul nu este niciodată tăiat de marginea ecranului sau de bara de sus.\\
+\rowa Schimbarea limbii fără reîncărcare & Un turist verifică adesea un nume românesc; popup-ul rămâne deschis, iar etichetele hărții urmează limba.\\
+Program necunoscut: „Nespecificat, verifică la fața locului” & Un spațiu gol arată ca o eroare și induce în eroare; textul cinstit este mai util.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\figscreen[0.9\linewidth]{03-popup-day.png}{Selectarea unui obiectiv în tema de zi: popup-ul ancorat de loc, cu categoria, descrierea, adresa și programul, iar clădirea este evidențiată.}{Selectarea unui obiectiv, tema de zi}{fig:popup-zi}
+
+Aceeași interfață funcționează pe telefon. Controalele rămân mai mari de 44~px, iar popup-ul se adaptează la înălțimea ecranului (figura~\ref{fig:mobil}).
+
+\begin{figure}[htbp]
+\centering
+\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}
+\begin{subfigure}[t]{0.32\linewidth}\centering
+\fcolorbox{rule}{white}{\includegraphics[width=\linewidth]{img/06-mobile-popup-day.png}}
+\caption{Popup, tema de zi}
+\end{subfigure}\hspace{0.04\linewidth}
+\begin{subfigure}[t]{0.32\linewidth}\centering
+\fcolorbox{rule}{white}{\includegraphics[width=\linewidth]{img/07-mobile-overview-night-ro.png}}
+\caption{Vedere de ansamblu, noapte, în română}
+\end{subfigure}
+\caption{Aplicația pe un ecran de telefon (780$\times$1688~px).}\label{fig:mobil}
+\end{figure}
+
+\subsection{Mișcare și animații}
+
+\subsubsection{Evaluarea mișcării inițiale}
+Soluția de pornire avea durate scrise în opt locuri diferite (300, 400, 600, 700, 1400, 1500~ms), fără niciun sistem. Camera zbura 1500~ms, dar popup-ul apărea instantaneu, deci pinul, camera și popup-ul păreau trei evenimente fără legătură. Acțiunile repetate (selectare, revenire la vedere) durau 1,4--1,5~s, prea mult pentru ceva ce vizitatorul face de zeci de ori. Setarea \emph{reduced motion} era citită o singură dată, la pornire, iar inelul pinului activ pulsa la nesfârșit.
+
+\subsubsection{Opțiuni și decizie}
+Trei „personalități” de mișcare au fost comparate într-o demonstrație interactivă cu aceeași scenă: \textbf{A. Precisă} (cameră 500~ms, popup 120~ms; rapidă, dar rece), \textbf{B. Cinematică} (1200~ms, popup 340~ms, cu resort; spectaculoasă, dar obositoare când se repetă și întârzie informația) și \textbf{C. Calmă} (800~ms, popup 240~ms; discretă).
+
+\begin{decizie}[Decizia: C, cu coregrafia lui B]
+Mișcarea este calmă și funcțională. Popup-ul începe înainte ca camera să se oprească (ideea de punere în scenă din B), dar cu duratele din C și fără resort. Elementele mici folosesc durate scurte, ca în A. Nu se folosește niciun efect de depășire (\emph{overshoot}).
+\end{decizie}
+
+\subsubsection{Principii și token-uri}
+Șase principii ghidează toată mișcarea: (1) \textbf{mișcarea explică} (de unde vine ceva, ce s-a schimbat); (2) \textbf{ce e frecvent e scurt}; (3) \textbf{o secvență, nu trei evenimente}; (4) \textbf{totul poate fi întrerupt}: o acțiune nouă reia animația din starea curentă, iar utilizatorul nu așteaptă; (5) \textbf{randare ieftină}: în interfață se animă doar \cod{transform} și \cod{opacity}; (6) \textbf{reduced motion este un mod de prim rang}.
+
+Duratele și curbele sunt token-uri (tabelul~\ref{tab:durate}). Curba principală este \cod{ease-out}, \cod{cubic-bezier(0.22, 1, 0.36, 1)}: răspuns imediat și aterizare lină (figura~\ref{fig:curbe}). Durata zborului camerei crește cu distanța de parcurs pe ecran, dar nu depășește o secundă (figura~\ref{fig:curbe}, dreapta, și codul~\ref{lst:camera}).
+
+\begin{table}[htbp]
+\centering
+\caption{Token-urile de durată.}\label{tab:durate}
+\small
+\begin{tabularx}{\tw}{@{}L{3.3cm}L{2.5cm}Y@{}}
+\toprule
+\rowcolor{navy}\th{Token} & \th{Valoare} & \th{Folosit pentru}\\
+\midrule
+\cod{--dur-instant} & 100~ms & Apariția tooltip-ului, inelul de focus.\\
+\rowa \cod{--dur-fast} & 160~ms & Hover și apăsare, ridicarea pinului, ieșirea popup-ului.\\
+\cod{--dur-base} & 240~ms & Intrarea popup-ului și a panourilor, schimbarea culorilor temei.\\
+\rowa \cod{--dur-slow} & 400~ms & Schimbări mari de aspect (rare).\\
+cameră, pas & 300~ms & Butoanele de zoom, rotire cu 30°, revenire la nord.\\
+\rowa cameră, înclinare & 600~ms & Comutatorul 2D/3D.\\
+cameră, zbor & 500--1000~ms & Selectarea unui loc, revenirea la vedere, panoramare la un pin.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.48\linewidth}\centering
+\adjustbox{max width=\linewidth}{\input{figuri/easing}}
+\caption{Curbele de mișcare}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.48\linewidth}\centering
+\adjustbox{max width=\linewidth}{\input{figuri/cameratravel}}
+\caption{Durata zborului camerei}
+\end{subfigure}
+\caption[Curbele de mișcare și durata zborului camerei]{Stânga: \texttt{ease-out} (teal) pentru tot ce apare sau se mișcă și \texttt{ease-in} (portocaliu) pentru ce pleacă. Dreapta: durata zborului camerei, limitată între 500 și 1000~ms.}\label{fig:curbe}
+\end{figure}
+
+\begin{lstlisting}[language=TypeScript,caption={Durata zborului camerei: crește cu distanța și nu depășește o secundă (\texttt{motion.ts}).},label={lst:camera}]
+/** Camera travel time grows with the on-screen distance
+ *  and never exceeds one second. */
+export function cameraTravelMs(distancePx: number): number {
+  const raw = 400 + 0.5 * Math.max(0, distancePx);
+  return Math.round(Math.min(DURATION.cameraMax, Math.max(DURATION.cameraMin, raw)));
+}
+\end{lstlisting}
+
+\subsubsection{Coregrafia selectării unui loc}
+Selectarea este singurul loc unde mișcarea devine un mic spectacol: camera, pinul și popup-ul sunt sincronizate ca o singură secvență (figura~\ref{fig:cronologie}). Popup-ul începe când camera a parcurs $70\%$ din zbor, deci când camera se oprește, informația este deja la locul ei. Dacă utilizatorul alege alt loc în timpul zborului, camera se redirecționează din poziția curentă (fără salt înapoi), popup-ul curent dispare imediat, iar secvența reîncepe. Închiderea popup-ului (butonul $\times$, tasta Escape sau un clic pe hartă) nu mișcă camera, iar focusul se întoarce la pinul care a deschis popup-ul.
+
+\figtikz{cronologie}{Coregrafia selectării (exemplu cu $D=1000$~ms). Linia punctată marchează momentul $0{,}7\,D$, când începe popup-ul nou.}{Coregrafia selectării unui loc}{fig:cronologie}
+
+Alte elemente din catalogul de mișcare: o „alunecare” de deschidere o singură dată la încărcare (camera se așază în 1600~ms dintr-o vedere înclinată în vederea de sus), pini care apar eșalonat (28~ms între ei), inelul pinului activ care pulsează de trei ori apoi rămâne static, și o ușoară micșorare (0,9) a iconițelor la apăsare.
+
+\subsubsection{Politica pentru mișcare redusă}
+Respectarea \cod{prefers-reduced-motion} este tratată ca un mod complet, nu ca o remediere de final. Politica are patru reguli:
+
+\begin{enumerate}[label=\textbf{\color{teal}\arabic*.}]
+  \item \textbf{Citită în timp real, nu o singură dată.} Un serviciu unic, \cod{MotionService}, expune un \emph{signal} alimentat de \cod{matchMedia} și de evenimentul \cod{change}; duratele se citesc în momentul folosirii. Schimbarea setării din sistemul de operare are efect fără reîncărcare (codul~\ref{lst:motion}).
+  \item \textbf{Mișcarea și scalarea devin instantanee.} Camera folosește \cod{jumpTo}; popup-ul și indiciul folosesc doar o estompare de cel mult 100~ms, ca să nu „sară” brusc.
+  \item \textbf{Nimic nu depinde de mișcare ca să transmită sens.} Pinul selectat are și un inel, popup-ul are vârf și titlu, iar încărcarea este scrisă și ca text.
+  \item \textbf{Verificat, nu presupus.} Teste automate emulează setarea și confirmă că nicio tranziție nu rulează; două teste unitare acoperă serviciile.
+\end{enumerate}
+
+\begin{lstlisting}[language=TypeScript,caption={Serviciul care citește în timp real setarea de mișcare redusă (\texttt{motion.service.ts}).},label={lst:motion}]
+@Injectable({ providedIn: 'root' })
+export class MotionService {
+  private readonly query =
+    typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+  readonly reduced = signal(this.query?.matches ?? false);
+
+  constructor() {
+    this.query?.addEventListener('change', (event) => this.reduced.set(event.matches));
+  }
+
+  /** A movement duration: zero when the user asked for reduced motion. */
+  ms(value: number): number {
+    return this.reduced() ? 0 : value;
+  }
+}
+\end{lstlisting}

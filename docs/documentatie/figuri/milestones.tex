@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\sffamily\small]
+\draw[navy,line width=1.2pt,-{Stealth[length=6pt]}] (-0.2,0) -- (15.4,0);
+\newcommand{\ms}[4]{% x, nume, text, sus(1)/jos(0)
+  \fill[teal] (#1,0) circle (0.2);\draw[white,line width=1.2pt] (#1,0) circle (0.2);
+  \ifnum#4=1
+    \node[anchor=south,font=\sffamily\bfseries\small,text=navy] at (#1,0.3) {#2};
+    \node[anchor=south,align=center,font=\sffamily\scriptsize,text=muted] at (#1,0.72) {#3};
+  \else
+    \node[anchor=north,font=\sffamily\bfseries\small,text=navy] at (#1,-0.3) {#2};
+    \node[anchor=north,align=center,font=\sffamily\scriptsize,text=muted] at (#1,-0.72) {#3};
+  \fi}
+\ms{0.6}{M0}{Fundații}{1}
+\ms{2.6}{M1}{Fundații\\ de design}{0}
+\ms{4.6}{M2}{Backend\\ și date}{1}
+\ms{6.6}{M3}{Harta 3D}{0}
+\ms{8.6}{M4}{Locuri\\ și popup}{1}
+\ms{10.6}{M5}{Mișcare}{0}
+\ms{12.6}{M6}{Accesibilitate\\ și performanță}{1}
+\ms{14.6}{M7}{Calitate\\ și livrare}{0}
+\end{tikzpicture}

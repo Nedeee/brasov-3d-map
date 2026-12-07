@@ -1,0 +1,39 @@
+\section{Testare și proces de dezvoltare}
+
+\subsection{Testarea}
+Proiectul are 80 de teste automate, împărțite pe trei niveluri (tabelul~\ref{tab:teste}), iar la acestea se adaugă validatorul de culori și verificările Lighthouse.
+
+\begin{table}[htbp]
+\centering
+\caption{Testele automate ale proiectului.}\label{tab:teste}
+\small
+\begin{tabularx}{\tw}{@{}L{3.5cm}L{1.6cm}Y@{}}
+\toprule
+\rowcolor{navy}\th{Nivel} & \th{Număr} & \th{Ce verifică}\\
+\midrule
+Unitare (Vitest) & 38 & Token-urile față de paleta validată, politica de mișcare și tema citite în timp real, traducerile, geometria hărții, stilul hărții, serviciul de date.\\
+\rowa Backend (Django) & 12 & Forma răspunsului API, metodele permise, câmpurile și limitele coordonatelor, încărcarea idempotentă.\\
+End-to-end (Playwright) & 30 & Fluxurile reale în browser, pe desktop și pe telefon: selectare, popup, focus, tastatură, limbă, filtru, mișcare redusă, stări de eroare, plus axe-core.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Testele nu sunt doar „de formă”. Politica de mișcare, de exemplu, este verificată în două moduri: testele unitare dovedesc că serviciile urmează setarea sistemului \emph{în timp real}, iar un test end-to-end emulează \cod{prefers-reduced-motion} și confirmă că nicio tranziție nu rulează. Un test verifică și că schimbarea limbii cu un popup deschis nu îl închide.
+
+\subsection{Integrare continuă}
+Fiecare pull request rulează cinci verificări paralele (figura~\ref{fig:ci}) și poate fi integrat în \cod{main} doar dacă toate trec. Prima verificare include o regulă specifică proiectului: o interdicție asupra variantelor cu sedilă ale literelor s și t, în favoarea diacriticelor corecte, cu virgulă (ș, ț).
+
+\figtikz{ci}{Verificările automate rulate la fiecare pull request (GitHub Actions).}{Verificările automate (GitHub Actions)}{fig:ci}
+
+\subsection{Procesul de dezvoltare}
+Lucrul urmează \emph{trunk-based development}: ramuri scurte (\cod{feat/…}, \cod{fix/…}, \cod{design/…}, \cod{docs/…}), pull request, verificări automate verzi și integrare prin \emph{squash merge} în \cod{main}. Mesajele commit-urilor respectă Conventional Commits (de exemplu \cod{feat(map): …}). Fiecare pull request parcurge o listă de control (Definition of Done), definită într-un șablon al proiectului.
+
+Lucrul este împărțit în opt etape (milestone-uri) urmărite pe un panou GitHub, iar fiecare etapă încheiată primește o etichetă de versiune și o versiune publicată (figura~\ref{fig:milestones}).
+
+\figtikz{milestones}{Cele opt etape ale proiectului, de la fundații la livrare.}{Cele opt etape ale proiectului}{fig:milestones}
+
+Procesul lasă urme care susțin evaluarea designului: \textbf{înregistrări de decizie} (\fisier{docs/adr}) pentru alegerile de arhitectură; \textbf{note de design} (\fisier{docs/design}) pentru culoare, pictograme, mișcare și tipografie, cu alternative, motive și capturi; un \textbf{jurnal} datat al fiecărei etape; documente separate despre accesibilitate, performanță și securitate, fiecare cu lista limitelor; și un \cod{CHANGELOG} pe etape.
+
+\begin{nota}[Reguli de lucru care nu se negociază]
+Română și engleză mereu, cu diacritice cu virgulă; mișcare redusă respectată în timp real; culoarea nu este niciodată singurul semnal; contrast minim WCAG~AA; tastatură, focus vizibil și ținte de atingere de cel puțin 44~px; fără secrete în repository (configurarea vine din variabile de mediu).
+\end{nota}

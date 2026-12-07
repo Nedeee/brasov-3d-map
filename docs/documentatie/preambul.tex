@@ -1,0 +1,200 @@
+% ============================================================
+%  Preambul: pagină, fonturi, culori, titluri, legende, cod
+%  Compilare: XeLaTeX (vezi README.md din acest folder)
+% ============================================================
+
+\PassOptionsToPackage{obeyspaces}{url}
+\usepackage{fontspec}
+\usepackage[romanian]{babel}
+\usepackage[a4paper,top=2.5cm,bottom=2.4cm,left=2.5cm,right=2.5cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,multirow,makecell,array}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{float}
+\usepackage[export]{adjustbox}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[titles]{tocloft}
+\usepackage[font=small,labelfont={bf,sf},labelsep=endash,skip=6pt]{caption}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds,decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{tt}
+\makeatletter\g@addto@macro\UrlBreaks{\do\-\do\:}\makeatother
+
+% ---------- Fonturi (incluse în MiKTeX) ----------
+\setmainfont{Libertinus Serif}
+\setsansfont{Fira Sans}[Scale=0.96]
+\setmonofont{JetBrains Mono}[Scale=0.82]
+
+% ---------- Culori (preluate din paleta aplicației) ----------
+\definecolor{navy}{HTML}{14212E}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{tealsoft}{HTML}{E4F2EF}
+\definecolor{tealline}{HTML}{9BCFC6}
+\definecolor{ink}{HTML}{1F2A36}
+\definecolor{muted}{HTML}{5B6B7A}
+\definecolor{rule}{HTML}{CBD5DD}
+\definecolor{paper}{HTML}{F6F8FA}
+\definecolor{warn}{HTML}{B45309}
+% pini, zi
+\definecolor{cHistD}{HTML}{741E11}\definecolor{cRelD}{HTML}{7D169C}
+\definecolor{cMusD}{HTML}{17216D}\definecolor{cNatD}{HTML}{0A7B4F}
+\definecolor{cEduD}{HTML}{A02272}\definecolor{cTraD}{HTML}{D21E48}
+\definecolor{cCulD}{HTML}{895F0B}
+% pini, noapte
+\definecolor{cHistN}{HTML}{F19150}\definecolor{cRelN}{HTML}{DC47FA}
+\definecolor{cMusN}{HTML}{5FD2F2}\definecolor{cNatN}{HTML}{9FE996}
+\definecolor{cEduN}{HTML}{FA47B9}\definecolor{cTraN}{HTML}{F3AABB}
+\definecolor{cCulN}{HTML}{E7E75A}
+
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+  pdftitle={Hartă 3D interactivă a Brașovului — documentație},
+  pdfauthor={Nedelcu Răzvan-Daniel},pdfsubject={Proiect PIU},pdflang={ro}}
+
+% ---------- Paragrafe ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\linespread{1.08}
+\setlist{itemsep=1.5pt,topsep=3pt,parsep=0pt,leftmargin=1.3em}
+\setlist[itemize,1]{label={\color{teal}\raisebox{0.05ex}{\rule{0.42em}{0.42em}}}}
+\raggedbottom
+
+% ---------- Titluri ----------
+\titleformat{\section}
+  {\sffamily\bfseries\Large\color{navy}}
+  {\color{teal}\thesection}{0.6em}{}
+  [{\vspace{-0.2em}\color{tealline}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{20pt plus 4pt minus 2pt}{9pt}
+\titleformat{\subsection}
+  {\sffamily\bfseries\normalsize\color{navy}}
+  {\color{teal}\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{12pt plus 3pt minus 2pt}{4pt}
+\titleformat{\subsubsection}
+  {\sffamily\bfseries\small\color{teal}}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{8pt plus 2pt}{2pt}
+\preto\section{\needspace{6\baselineskip}}
+\preto\subsection{\needspace{4\baselineskip}}
+
+% ---------- Antet și subsol ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rule}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\small\color{muted}Hartă 3D interactivă a Brașovului}
+\fancyhead[R]{\sffamily\small\color{muted}\nouppercase{\leftmark}}
+\fancyfoot[C]{\sffamily\small\color{muted}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\sffamily\small\color{muted}\thepage}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\ #1}{}}
+
+% ---------- Cuprins și liste ----------
+\renewcommand{\cftsecfont}{\sffamily\bfseries\color{navy}}
+\renewcommand{\cftsecpagefont}{\sffamily\bfseries\color{navy}}
+\renewcommand{\cftsubsecfont}{\small}
+\renewcommand{\cftsubsecpagefont}{\small}
+\renewcommand{\cftfigfont}{\small}\renewcommand{\cftfigpagefont}{\small}
+\renewcommand{\cfttabfont}{\small}\renewcommand{\cfttabpagefont}{\small}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{5pt}
+\setlength{\cftbeforesubsecskip}{1pt}
+\setlength{\cftbeforefigskip}{1.5pt}
+\setlength{\cftbeforetabskip}{1.5pt}
+\setlength{\cftsecindent}{0pt}\setlength{\cftsecnumwidth}{1.8em}
+\setlength{\cftsubsecindent}{1.8em}\setlength{\cftsubsecnumwidth}{2.4em}
+\setlength{\cftfigindent}{0pt}\setlength{\cftfignumwidth}{4.4em}
+\setlength{\cfttabindent}{0pt}\setlength{\cfttabnumwidth}{4.6em}
+\renewcommand{\cftfigpresnum}{Figura~}\renewcommand{\cftfigaftersnum}{\ \textendash}
+\renewcommand{\cfttabpresnum}{Tabelul~}\renewcommand{\cfttabaftersnum}{\ \textendash}
+\renewcommand{\cftdotsep}{2}
+
+% ---------- Legende ----------
+\captionsetup{justification=centering,singlelinecheck=true,font={small,color=ink}}
+\captionsetup[table]{position=above,skip=5pt}
+\captionsetup[figure]{position=below,skip=6pt}
+\captionsetup[subfigure]{font={footnotesize,color=muted},labelfont={bf},skip=4pt}
+
+% ---------- Tabele ----------
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\th}[1]{\sffamily\bfseries\small\color{white}#1}
+\newcommand{\tablehead}{\rowcolor{navy}}
+\usepackage{colortbl}
+\arrayrulecolor{rule}
+\newcommand{\rowa}{\rowcolor{paper}}
+\newcommand{\tsmall}{\small}
+% utilitar: tabel stilat (corp 9 pt)
+\newenvironment{styledtable}{\par\small\begingroup}{\endgroup\par}
+
+% ---------- Cod ----------
+\renewcommand{\lstlistingname}{Cod}
+\renewcommand{\lstlistlistingname}{Lista fragmentelor de cod}
+\lstdefinelanguage{JSON}{
+  morestring=[b]",
+  morekeywords={true,false,null},
+  sensitive=true}
+\lstdefinelanguage{TypeScript}{
+  morekeywords={interface,type,readonly,export,const,let,private,constructor,class,as,function,return,new,if,else,for,while,typeof,number,string,boolean,void,extends,implements,import,from},
+  sensitive=true,
+  morecomment=[l]{//},morecomment=[s]{/*}{*/},morestring=[b]',morestring=[b]"}
+\lstdefinestyle{codeblock}{
+  basicstyle=\ttfamily\footnotesize\color{ink},
+  keywordstyle=\color{teal}\bfseries,
+  commentstyle=\color{muted}\itshape,
+  stringstyle=\color{warn},
+  numbers=none,
+  backgroundcolor=\color{paper},
+  frame=l,framerule=2pt,rulecolor=\color{teal},
+  xleftmargin=0.9em,framexleftmargin=0.7em,
+  aboveskip=6pt,belowskip=3pt,
+  breaklines=true,breakatwhitespace=false,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,tabsize=2,captionpos=b,
+  extendedchars=true}
+\lstset{style=codeblock}
+% fragmentele de cod nu se rup între pagini
+\BeforeBeginEnvironment{lstlisting}{\par\begin{minipage}{\linewidth}}
+\AfterEndEnvironment{lstlisting}{\end{minipage}\par}
+\captionsetup[lstlisting]{position=below,skip=2pt,font={small,color=ink},labelfont={bf,sf}}
+
+% ---------- Casete de reținut ----------
+\newtcolorbox{nota}[1][Reținem]{
+  enhanced,breakable,colback=tealsoft,colframe=tealsoft,boxrule=0pt,arc=2pt,
+  borderline west={2.4pt}{0pt}{teal},left=9pt,right=7pt,top=5pt,bottom=5pt,
+  fonttitle=\sffamily\bfseries\small\color{teal},title={#1},
+  coltitle=teal,attach title to upper={\par\vspace{1pt}},
+  before skip=6pt,after skip=7pt}
+\newtcolorbox{decizie}[1][Decizie]{
+  enhanced,breakable,colback=white,colframe=rule,boxrule=0.5pt,arc=2pt,
+  borderline west={2.4pt}{0pt}{navy},left=9pt,right=7pt,top=5pt,bottom=5pt,
+  fonttitle=\sffamily\bfseries\small\color{navy},title={#1},
+  coltitle=navy,attach title to upper={\par\vspace{1pt}},
+  before skip=6pt,after skip=7pt}
+
+% ---------- Macro-uri utile ----------
+% cod în text: se poate rupe la / . - _ și spații (fără depășiri de margine)
+\newcommand{\cod}[1]{\path{#1}}
+\newcommand{\fisier}[1]{\path{#1}}
+% \figscreen[lățime]{fișier}{legendă}{legendă scurtă (pentru listă)}{etichetă}
+\newcommand{\figscreen}[5][0.92\linewidth]{%
+  \begin{figure}[htbp]\centering
+  \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}%
+  \fcolorbox{rule}{white}{\includegraphics[width=#1]{img/#2}}%
+  \caption[#4]{#3}\label{#5}\end{figure}}
+% \figtikz{fișier}{legendă}{legendă scurtă}{etichetă}
+\newcommand{\figtikz}[4]{%
+  \begin{figure}[htbp]\centering
+  \adjustbox{max width=\linewidth}{\input{figuri/#1}}%
+  \caption[#3]{#2}\label{#4}\end{figure}}
+% lățimea tabelelor: bara colorată a antetului se întinde exact pe lățimea textului
+\newcommand{\tw}{\dimexpr\linewidth-2\tabcolsep\relax}
+
+% ---------- Pictograme-swatch pentru culori ----------
+\newcommand{\swatch}[1]{\tikz[baseline=-0.6ex]\node[fill=#1,draw=rule,rounded corners=1pt,minimum width=11pt,minimum height=11pt,inner sep=0]{};}

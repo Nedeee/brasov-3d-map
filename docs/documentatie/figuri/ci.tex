@@ -1,0 +1,15 @@
+\begin{tikzpicture}[
+  job/.style={draw=navy,fill=white,rounded corners=3pt,minimum height=0.95cm,minimum width=6.8cm,text width=6.3cm,align=left,font=\sffamily\small,line width=0.7pt,inner xsep=7pt},
+  end/.style={draw=teal,fill=tealsoft,rounded corners=3pt,minimum height=1.0cm,align=center,font=\sffamily\small\bfseries,line width=0.8pt,text=navy},
+  arr/.style={-{Stealth[length=5pt]},line width=0.8pt,color=navy}]
+\node[end,minimum width=2.4cm,text width=2.3cm] (pr) at (0,0) {Pull request};
+\node[end,minimum width=2.4cm,text width=2.3cm] (mg) at (11.6,0) {Squash merge în \texttt{main}};
+\foreach \i/\t/\d in {0/Igienă repo/{fișiere obligatorii, fără diacritice cu sedilă, fără secrete},
+                      1/Reguli paletă/{\texttt{palette\_check.py}: contrast, daltonism},
+                      2/Backend/{\texttt{ruff} (lint și format), \texttt{manage.py test}},
+                      3/Frontend/{\texttt{ng lint}, \texttt{ng test}, \texttt{ng build}},
+                      4/E2E și accesibilitate/{Playwright, axe-core (desktop și telefon)}}{
+  \node[job] (j\i) at (5.8,{1.7-\i*1.05}) {\textbf{\t}\\[-1pt]{\scriptsize\color{muted}\d}};
+  \draw[arr] (pr.east) -- ++(0.45,0) |- (j\i.west);
+  \draw[arr] (j\i.east) -- ++(0.35,0) |- (mg.west);}
+\end{tikzpicture}
