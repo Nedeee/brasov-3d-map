@@ -3,10 +3,29 @@
 An interactive 3D map of Brașov, Romania, for tourists: real terrain, extruded OpenStreetMap buildings,
 21 curated landmarks, English and Romanian.
 
-> **Status:** M0, foundations. The application code arrives in later milestones (see the roadmap).
+> **Status:** in development (see the roadmap and `CHANGELOG.md`).
 
 University UI/UX project. It is graded on interface quality **and the rationale behind it**, so design
 decisions are documented as they are made.
+
+## Run it
+
+Requirements: Node 22.22.3+, 24.15+ or 26+ (Node 24 LTS recommended), Python 3.12+, internet access (map tiles and terrain are streamed).
+
+```bash
+cd frontend
+npm install
+npm start            # http://localhost:4200, proxies /api to http://localhost:8000
+```
+
+Backend setup is added with M2.
+
+```bash
+cd frontend && npx ng test --watch=false     # unit tests
+cd frontend && npx ng lint                    # lint
+cd frontend && npx ng build                   # production build
+python tools/palette_check.py                 # colour rules (docs/design/colour.md)
+```
 
 ## Documentation
 | Where | What |

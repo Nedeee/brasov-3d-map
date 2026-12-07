@@ -1,0 +1,37 @@
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <div class="brand-text">
+      <h1>{{ i18n.t('app.title') }}</h1>
+      <p class="tagline">{{ i18n.t('app.tagline') }}</p>
+    </div>
+  </div>
+
+  <div class="switches">
+    <div class="segmented" role="group" [attr.aria-label]="i18n.t('theme.label')">
+      @for (option of themes; track option.value) {
+        <button
+          type="button"
+          [attr.aria-pressed]="themeService.preference() === option.value"
+          (click)="themeService.set(option.value)"
+        >
+          {{ i18n.t(option.key) }}
+        </button>
+      }
+    </div>
+    <div class="segmented" role="group" [attr.aria-label]="i18n.t('lang.label')">
+      @for (lang of languages; track lang) {
+        <button
+          type="button"
+          [attr.aria-pressed]="i18n.lang() === lang"
+          [attr.lang]="lang"
+          (click)="i18n.setLang(lang)"
+        >
+          {{ lang.toUpperCase() }}
+        </button>
+      }
+    </div>
+  </div>
+</header>
+
+<main class="stage" [attr.aria-label]="i18n.t('map.label')"></main>
