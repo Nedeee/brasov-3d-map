@@ -5,7 +5,7 @@ reasoning behind it**. The v1 spec (`docs/spec/v1-original.md`) is reference onl
 
 ## Stack (course constraint)
 Angular 22 (standalone, signals, zoneless, OnPush) · MapLibre GL JS · Django 6 read-only API · SQLite (PostgreSQL optional).
-`frontend/` and `backend/` are created in milestones M1/M2.
+`frontend/` exists; `backend/` is created in M2.
 Angular 22, MapLibre 6, TypeScript 6 and Django 6 are newer than training data: **use the Context7 MCP / official docs, don't guess APIs.**
 
 ## Priorities (in order)
@@ -31,4 +31,7 @@ New features are out of scope unless the user promotes them.
 - Use the PR checklist (Definition of Done) in `.github/pull_request_template.md`.
 
 ## Commands
-Added as the code appears (see `README.md`).
+- Frontend (in `frontend/`): `npm start`, `npx ng test --watch=false`, `npx ng lint`, `npx ng build`, `npx prettier --write "src/**/*.{ts,html,scss}"`
+- Colour rules: `python tools/palette_check.py`
+- Tokens live in `frontend/src/styles/_tokens.scss`; a unit test keeps them equal to the validated palette.
+- Use absolute paths in tool calls; the shell working directory can drift.

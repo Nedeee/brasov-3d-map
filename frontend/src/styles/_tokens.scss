@@ -1,0 +1,144 @@
+// Design tokens. Source of truth for values: docs/design/colour.md, motion.md, typography.md.
+// Colour values are validated by tools/palette_check.py (and mirrored by a unit test).
+// Components must use these custom properties, never raw colours, durations or curves.
+
+@mixin tokens-day {
+  --map-land: #efe9dc;
+  --map-park: #cfe3b4;
+  --map-water: #a9cfe6;
+  --map-bldg-low: #d6ccbb;
+  --map-bldg-high: #b9ad9a;
+  --map-road: #ffffff;
+  --map-road-minor: #f8f4ea;
+  --map-rail: #b3aa9a;
+  --map-label-place: #1f2d3d;
+  --map-label-road: #475569;
+  --map-label-water: #1b5380;
+  --map-label-park: #2f6b3a;
+  --map-label-peak: #6b4a1e;
+  --map-halo: #efe9dc;
+  --map-hill-shadow: #8c7f66;
+  --map-hill-highlight: #ffffff;
+  --map-sky: #cfe3f2;
+  --map-horizon: #efe9dc;
+
+  --panel: #14212e;
+  --panel-border: rgba(158, 190, 214, 0.22);
+  --text: #e8eef3;
+  --text-muted: #9db0c0;
+  --accent: #5eead4;
+  --accent-ink: #082f2a;
+  --highlight: #0d9488;
+
+  --pin-glyph: #ffffff;
+  --pin-ring: #ffffff;
+  --cat-history: #741e11;
+  --cat-religion: #7d169c;
+  --cat-museum: #17216d;
+  --cat-nature: #0a7b4f;
+  --cat-education: #a02272;
+  --cat-transport: #d21e48;
+  --cat-culture: #895f0b;
+}
+
+@mixin tokens-night {
+  --map-land: #0d1824;
+  --map-park: #17402b;
+  --map-water: #0f4468;
+  --map-bldg-low: #1c2a39;
+  --map-bldg-high: #3e5c7b;
+  --map-road: #34506a;
+  --map-road-minor: #223447;
+  --map-rail: #4b5a6b;
+  --map-label-place: #d3e6f6;
+  --map-label-road: #86a0b6;
+  --map-label-water: #7cc0ea;
+  --map-label-park: #8fcfa5;
+  --map-label-peak: #d9b98b;
+  --map-halo: #09121b;
+  --map-hill-shadow: #02070c;
+  --map-hill-highlight: #35566d;
+  --map-sky: #07111c;
+  --map-horizon: #16324a;
+
+  --panel: #0b1722;
+  --panel-border: rgba(120, 190, 230, 0.2);
+  --text: #c9d9e6;
+  --text-muted: #8da4b8;
+  --accent: #4fd1c5;
+  --accent-ink: #062a27;
+  --highlight: #4fd1c5;
+
+  --pin-glyph: #09121b;
+  --pin-ring: #09121b;
+  --cat-history: #f19150;
+  --cat-religion: #dc47fa;
+  --cat-museum: #5fd2f2;
+  --cat-nature: #9fe996;
+  --cat-education: #fa47b9;
+  --cat-transport: #f3aabb;
+  --cat-culture: #e7e75a;
+}
+
+:root {
+  color-scheme: light dark;
+  @include tokens-day;
+
+  // Typography (docs/design/typography.md)
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', monospace;
+  --text-micro: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --leading-tight: 1.2;
+  --leading-body: 1.55;
+  --track-label: 0.08em;
+
+  // Space, shape, depth
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --shadow-panel: 0 6px 24px rgba(4, 12, 20, 0.28);
+  --target: 44px;
+  --focus-ring: 2px solid var(--accent);
+
+  // Motion (docs/design/motion.md). Movement is zeroed under reduced motion; fades stay short.
+  --dur-instant: 100ms;
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 400ms;
+  --dur-fade: 240ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='day']) {
+    @include tokens-night;
+  }
+}
+
+:root[data-theme='night'] {
+  @include tokens-night;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 0ms;
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-fade: 80ms;
+  }
+}

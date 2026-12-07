@@ -1,0 +1,125 @@
+:host {
+  display: block;
+  position: fixed;
+  inset: 0;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  background: var(--map-land);
+}
+
+.topbar {
+  position: absolute;
+  z-index: 10;
+  top: var(--space-3);
+  left: var(--space-3);
+  right: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.logo {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--accent);
+  border-radius: 3px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 650;
+  line-height: var(--leading-tight);
+  color: #fff;
+}
+
+.tagline {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.switches {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+
+  button {
+    min-width: var(--target);
+    min-height: 40px;
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--track-label);
+    cursor: pointer;
+    transition:
+      background var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      background: rgba(94, 234, 212, 0.14);
+    }
+
+    &[aria-pressed='true'] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    top: var(--space-2);
+    left: var(--space-2);
+    right: var(--space-2);
+  }
+
+  .tagline {
+    display: none;
+  }
+
+  h1 {
+    font-size: var(--text-base);
+  }
+}
