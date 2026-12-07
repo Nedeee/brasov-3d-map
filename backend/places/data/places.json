@@ -1,0 +1,401 @@
+[
+  {
+    "slug": "black-church",
+    "category": "religion",
+    "latitude": 45.640997,
+    "longitude": 25.5880699,
+    "name": {
+      "en": "Black Church",
+      "ro": "Biserica Neagră"
+    },
+    "description": {
+      "en": "The largest Gothic church between Vienna and Istanbul, built from the 1380s to the 1470s. It got its name after the Great Fire of 1689 blackened its walls. Visitors come for the 4,000-pipe Buchholz organ, the collection of Anatolian carpets and the summer organ concerts.",
+      "ro": "Cea mai mare biserică gotică dintre Viena și Istanbul, construită între anii 1380 și 1470. Și-a primit numele după Marele Incendiu din 1689, care i-a înnegrit zidurile. Este vizitată pentru orga Buchholz cu 4.000 de tuburi, colecția de covoare anatoliene și concertele de orgă din timpul verii."
+    },
+    "address": "Piața Johannes Honterus 2",
+    "opening_hours": {
+      "en": "",
+      "ro": ""
+    }
+  },
+  {
+    "slug": "council-square",
+    "category": "history",
+    "latitude": 45.6421979,
+    "longitude": 25.5892225,
+    "name": {
+      "en": "Council Square",
+      "ro": "Piața Sfatului"
+    },
+    "description": {
+      "en": "The medieval heart of Brașov, ringed by colorful baroque houses and cafés. Markets, festivals and open-air events take place here all year, with Tâmpa Mountain rising behind the rooftops.",
+      "ro": "Inima medievală a Brașovului, înconjurată de case baroce colorate și cafenele. Aici au loc piețe, festivaluri și evenimente în aer liber de-a lungul anului, cu muntele Tâmpa ridicându-se deasupra acoperișurilor."
+    },
+    "address": "Piața Sfatului",
+    "opening_hours": {
+      "en": "Open access, all day",
+      "ro": "Acces liber, non-stop"
+    }
+  },
+  {
+    "slug": "council-house",
+    "category": "museum",
+    "latitude": 45.6423372,
+    "longitude": 25.5889567,
+    "name": {
+      "en": "Council House",
+      "ro": "Casa Sfatului"
+    },
+    "description": {
+      "en": "The former town hall, first documented in 1420 and topped by the Trumpeter's Tower. Today it houses the Brașov History Museum, covering the city's story from prehistory to modern times.",
+      "ro": "Fosta primărie a orașului, atestată în 1420 și încununată de Turnul Trompeților. Astăzi găzduiește Muzeul de Istorie Brașov, care prezintă povestea orașului din preistorie până în epoca modernă."
+    },
+    "address": "Piața Sfatului",
+    "opening_hours": {
+      "en": "",
+      "ro": ""
+    }
+  },
+  {
+    "slug": "tampa-cable-car",
+    "category": "nature",
+    "latitude": 45.6372751,
+    "longitude": 25.5950723,
+    "name": {
+      "en": "Tâmpa Cable Car",
+      "ro": "Telecabina Tâmpa"
+    },
+    "description": {
+      "en": "A short cable-car ride lifts you from the edge of the old town up the slope of Tâmpa Mountain. At the top you get panoramic views over the whole city, plus a restaurant and walking trails.",
+      "ro": "O scurtă călătorie cu telecabina te urcă de la marginea orașului vechi pe versantul muntelui Tâmpa. Sus te așteaptă o priveliște panoramică asupra întregului oraș, un restaurant și trasee de plimbare."
+    },
+    "address": "Drumul Cavalerilor",
+    "opening_hours": {
+      "en": "",
+      "ro": ""
+    }
+  },
+  {
+    "slug": "tampa-mountain",
+    "category": "nature",
+    "latitude": 45.634065,
+    "longitude": 25.5951524,
+    "name": {
+      "en": "Tâmpa Mountain",
+      "ro": "Muntele Tâmpa"
+    },
+    "description": {
+      "en": "The 960 m forested peak that guards Brașov, now a protected nature area. Marked trails climb from the old town, and the giant BRAȘOV sign on its slope has become the city's symbol.",
+      "ro": "Vârful împădurit de 960 m care străjuiește Brașovul, azi arie naturală protejată. Poteci marcate urcă din orașul vechi, iar uriașa inscripție BRAȘOV de pe versant a devenit simbolul orașului."
+    },
+    "address": "Muntele Tâmpa",
+    "opening_hours": {
+      "en": "Open access, all day",
+      "ro": "Acces liber, non-stop"
+    }
+  },
+  {
+    "slug": "white-tower",
+    "category": "history",
+    "latitude": 45.6428633,
+    "longitude": 25.5864749,
+    "name": {
+      "en": "White Tower",
+      "ro": "Turnul Alb"
+    },
+    "description": {
+      "en": "A 15th-century defensive tower perched on a rocky spur above the old town walls. Walk up for one of the best views of the Black Church and the roofs of Council Square.",
+      "ro": "Turn de apărare din secolul al XV-lea, așezat pe un pinten de stâncă deasupra zidurilor orașului vechi. Urcă pentru una dintre cele mai frumoase priveliști către Biserica Neagră și acoperișurile din Piața Sfatului."
+    },
+    "address": "Calea Poienii",
+    "opening_hours": {
+      "en": "",
+      "ro": ""
+    }
+  },
+  {
+    "slug": "black-tower",
+    "category": "history",
+    "latitude": 45.6412821,
+    "longitude": 25.58564,
+    "name": {
+      "en": "Black Tower",
+      "ro": "Turnul Negru"
+    },
+    "description": {
+      "en": "A medieval watchtower on the western wall, blackened by a fire after it was struck by lightning in 1559. It once guarded the approaches to the citadel and now offers a quiet viewpoint over the old town.",
+      "ro": "Turn de veghe medieval de pe zidul vestic, înnegrit de un incendiu după ce a fost lovit de fulger în 1559. A păzit odinioară accesul spre cetate, iar astăzi oferă un punct de belvedere liniștit asupra orașului vechi."
+    },
+    "address": "Strada După Ziduri",
+    "opening_hours": {
+      "en": "",
+      "ro": ""
+    }
+  },
+  {
+    "slug": "rope-street",
+    "category": "history",
+    "latitude": 45.6395401,
+    "longitude": 25.5885943,
+    "name": {
+      "en": "Rope Street",
+      "ro": "Strada Sforii"
+    },
+    "description": {
+      "en": "One of the narrowest streets in Europe, about 80 m long and barely over a meter wide at its tightest point. It was originally a passage used by firefighters, and today it is a popular photo spot.",
+      "ro": "Una dintre cele mai înguste străzi din Europa, lungă de aproximativ 80 m și lată de abia peste un metru în punctul cel mai îngust. A fost inițial un pasaj folosit de pompieri, iar azi este un loc îndrăgit pentru fotografii."
+    },
+    "address": "Strada Sforii",
+    "opening_hours": {
+      "en": "Open access, all day",
+      "ro": "Acces liber, non-stop"
+    }
+  },
+  {
+    "slug": "catherines-gate",
+    "category": "history",
+    "latitude": 45.6395161,
+    "longitude": 25.586098,
+    "name": {
+      "en": "Catherine's Gate",
+      "ro": "Poarta Ecaterinei"
+    },
+    "description": {
+      "en": "The only surviving original city gate, built in 1559 in Renaissance style. Its four corner turrets symbolized the city's right to pronounce and carry out death sentences.",
+      "ro": "Singura poartă originală păstrată a orașului, construită în 1559 în stil renascentist. Cele patru turnulețe de colț simbolizau dreptul orașului de a pronunța și executa pedepse capitale."
+    },
+    "address": "Strada Poarta Schei",
+    "opening_hours": {
+      "en": "",
+      "ro": ""
+    }
+  },
+  {
+    "slug": "weavers-bastion",
+    "category": "museum",
+    "latitude": 45.6369328,
+    "longitude": 25.5889881,
+    "name": {
+      "en": "Weavers' Bastion",
+      "ro": "Bastionul Țesătorilor"
+    },
+    "description": {
+      "en": "The best-preserved defensive bastion of the medieval walls, built by the weavers' guild in the 15th century. Inside, a small museum shows how the fortified city worked, including a scale model of Brașov.",
+      "ro": "Cel mai bine păstrat bastion al zidurilor medievale, ridicat de breasla țesătorilor în secolul al XV-lea. În interior, un mic muzeu arată cum funcționa orașul fortificat, inclusiv o machetă a Brașovului."
+    },
+    "address": "Strada George Coșbuc",
+    "opening_hours": {
+      "en": "",
+      "ro": ""
+    }
+  },
+  {
+    "slug": "citadel",
+    "category": "history",
+    "latitude": 45.6493522,
+    "longitude": 25.5917265,
+    "name": {
+      "en": "Brașov Citadel",
+      "ro": "Cetățuia de pe Strajă"
+    },
+    "description": {
+      "en": "A small fortress built in 1553–1555 on Strajă Hill to protect the city. Today the hilltop is a favorite spot for walks, with a restaurant and a view across the whole valley.",
+      "ro": "O mică fortificație ridicată în 1553–1555 pe dealul Strajă pentru a apăra orașul. Astăzi, dealul este un loc îndrăgit pentru plimbări, cu restaurant și priveliște asupra întregii depresiuni."
+    },
+    "address": "Strada Cetățuia",
+    "opening_hours": {
+      "en": "",
+      "ro": ""
+    }
+  },
+  {
+    "slug": "st-nicholas",
+    "category": "religion",
+    "latitude": 45.6356517,
+    "longitude": 25.5815185,
+    "name": {
+      "en": "St. Nicholas Church",
+      "ro": "Biserica Sfântul Nicolae"
+    },
+    "description": {
+      "en": "The main Orthodox church of the Șchei district, a Romanian quarter that once lay outside the city walls. The present stone church dates from the 15th century and blends Gothic and Byzantine elements.",
+      "ro": "Principala biserică ortodoxă din Șcheii Brașovului, cartierul românesc aflat odinioară în afara zidurilor. Biserica de piatră de azi datează din secolul al XV-lea și îmbină elemente gotice și bizantine."
+    },
+    "address": "Piața Unirii",
+    "opening_hours": {
+      "en": "",
+      "ro": ""
+    }
+  },
+  {
+    "slug": "first-romanian-school",
+    "category": "museum",
+    "latitude": 45.635869,
+    "longitude": 25.5812131,
+    "name": {
+      "en": "First Romanian School Museum",
+      "ro": "Muzeul Prima Școală Românească"
+    },
+    "description": {
+      "en": "A museum next to St. Nicholas Church, set in the first Romanian-language school. It shows early Romanian printed books, including those of Deacon Coresi, and his printing press.",
+      "ro": "Muzeu lângă Biserica Sfântul Nicolae, găzduit în prima școală în limba română. Expune cărți românești timpurii, printre care cele ale diaconului Coresi, și tiparnița acestuia."
+    },
+    "address": "Piața Unirii 2–3",
+    "opening_hours": {
+      "en": "09:00–17:00",
+      "ro": "09:00–17:00"
+    }
+  },
+  {
+    "slug": "synagogue",
+    "category": "religion",
+    "latitude": 45.6393162,
+    "longitude": 25.5878457,
+    "name": {
+      "en": "Beth Israel Synagogue",
+      "ro": "Sinagoga Beth Israel"
+    },
+    "description": {
+      "en": "A synagogue completed in 1901 for the city's Neolog Jewish community, with Moorish and Romanesque styles. It is one of the few Brașov landmarks that preserves the history of the city's Jewish life.",
+      "ro": "Sinagogă finalizată în 1901 pentru comunitatea evreiască neologă a orașului, cu elemente maure și romanice. Este unul dintre puținele repere din Brașov care păstrează istoria vieții evreiești din oraș."
+    },
+    "address": "Strada Poarta Schei 29",
+    "opening_hours": {
+      "en": "",
+      "ro": ""
+    }
+  },
+  {
+    "slug": "art-museum",
+    "category": "museum",
+    "latitude": 45.645004,
+    "longitude": 25.593788,
+    "name": {
+      "en": "Brașov Art Museum",
+      "ro": "Muzeul de Artă Brașov"
+    },
+    "description": {
+      "en": "The city's art museum, with Romanian and European painting, sculpture and decorative art. It sits on Eroilor Boulevard, a short walk from the old town.",
+      "ro": "Muzeul de artă al orașului, cu pictură, sculptură și artă decorativă românească și europeană. Se află pe Bulevardul Eroilor, la câțiva pași de orașul vechi."
+    },
+    "address": "Bulevardul Eroilor 21",
+    "opening_hours": {
+      "en": "10:00–18:00, closed Mondays",
+      "ro": "10:00–18:00, luni închis"
+    }
+  },
+  {
+    "slug": "ethnography-museum",
+    "category": "museum",
+    "latitude": 45.645072,
+    "longitude": 25.593439,
+    "name": {
+      "en": "Ethnography Museum",
+      "ro": "Muzeul de Etnografie"
+    },
+    "description": {
+      "en": "A museum of traditional life in the Brașov area, with folk costumes, tools, ceramics and household objects. A good introduction to the Romanian, Saxon and Hungarian traditions of the region.",
+      "ro": "Muzeu dedicat vieții tradiționale din zona Brașovului, cu costume populare, unelte, ceramică și obiecte casnice. O bună introducere în tradițiile românești, săsești și maghiare ale regiunii."
+    },
+    "address": "Bulevardul Eroilor 21A",
+    "opening_hours": {
+      "en": "Apr–Sep 10:00–18:00, Oct–Mar 09:00–17:00, closed Mondays",
+      "ro": "Apr–Sep 10:00–18:00, Oct–Mar 09:00–17:00, luni închis"
+    }
+  },
+  {
+    "slug": "transilvania-university",
+    "category": "education",
+    "latitude": 45.6439611,
+    "longitude": 25.5955113,
+    "name": {
+      "en": "Transilvania University",
+      "ro": "Universitatea Transilvania"
+    },
+    "description": {
+      "en": "One of Romania's largest universities, founded in 1948, with tens of thousands of students. Its buildings are spread through the city center, which gives Brașov a lively student atmosphere.",
+      "ro": "Una dintre cele mai mari universități din România, înființată în 1948, cu zeci de mii de studenți. Clădirile sale sunt răspândite prin centrul orașului, ceea ce dă Brașovului o atmosferă studențească plină de viață."
+    },
+    "address": "Strada Politehnicii 1",
+    "opening_hours": {
+      "en": "",
+      "ro": ""
+    }
+  },
+  {
+    "slug": "train-station",
+    "category": "transport",
+    "latitude": 45.6612146,
+    "longitude": 25.6135846,
+    "name": {
+      "en": "Brașov Railway Station",
+      "ro": "Gara Brașov"
+    },
+    "description": {
+      "en": "The city's main railway hub, connecting Brașov with Bucharest, Cluj-Napoca and other major cities. Most visitors arriving by train start their trip here, with buses linking the station to the old town.",
+      "ro": "Principalul nod feroviar al orașului, care leagă Brașovul de București, Cluj-Napoca și alte orașe mari. Majoritatea vizitatorilor sosiți cu trenul își încep călătoria aici, iar autobuzele leagă gara de orașul vechi."
+    },
+    "address": "Bulevardul Gării 1A",
+    "opening_hours": {
+      "en": "",
+      "ro": ""
+    }
+  },
+  {
+    "slug": "schei-gate",
+    "category": "history",
+    "latitude": 45.639152,
+    "longitude": 25.5863632,
+    "name": {
+      "en": "Șchei Gate",
+      "ro": "Poarta Șchei"
+    },
+    "description": {
+      "en": "A neoclassical triumphal arch built in 1828 to mark the entrance to the Șchei district. It once separated the Saxon city from the Romanian quarter beyond the walls.",
+      "ro": "Arc de triumf neoclasic construit în 1828, care marchează intrarea în cartierul Șchei. A separat odinioară orașul săsesc de cartierul românesc din afara zidurilor."
+    },
+    "address": "Strada Poarta Schei",
+    "opening_hours": {
+      "en": "Open access, all day",
+      "ro": "Acces liber, non-stop"
+    }
+  },
+  {
+    "slug": "opera",
+    "category": "culture",
+    "latitude": 45.6546153,
+    "longitude": 25.5899898,
+    "name": {
+      "en": "Brașov Opera",
+      "ro": "Opera Brașov"
+    },
+    "description": {
+      "en": "The city's home for opera, ballet and classical concerts, with a regular season of performances. A good choice for an evening out after a day of sightseeing.",
+      "ro": "Casa operei, baletului și concertelor clasice din oraș, cu o stagiune regulată de spectacole. O alegere bună pentru o seară după o zi de vizitat orașul."
+    },
+    "address": "Strada Bisericii Române 51",
+    "opening_hours": {
+      "en": "",
+      "ro": ""
+    }
+  },
+  {
+    "slug": "central-park",
+    "category": "nature",
+    "latitude": 45.6464831,
+    "longitude": 25.5909575,
+    "name": {
+      "en": "Central Park",
+      "ro": "Parcul Central"
+    },
+    "description": {
+      "en": "A green park in the middle of the city, set between the old town and Eroilor Boulevard. Shaded paths and benches make it a pleasant place to rest between visits.",
+      "ro": "Un parc verde în mijlocul orașului, aflat între orașul vechi și Bulevardul Eroilor. Aleile umbrite și băncile îl fac un loc plăcut de odihnă între vizite."
+    },
+    "address": "Strada Nicolae Iorga",
+    "opening_hours": {
+      "en": "Open access, all day",
+      "ro": "Acces liber, non-stop"
+    }
+  }
+]

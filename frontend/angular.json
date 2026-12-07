@@ -80,7 +80,8 @@
           "options": {
             "prebundle": {
               "exclude": ["maplibre-gl"]
-            }
+            },
+            "proxyConfig": "proxy.conf.json"
           }
         },
         "test": {

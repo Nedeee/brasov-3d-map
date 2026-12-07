@@ -2,9 +2,28 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "django-api",
+      "runtimeExecutable": "D:/Anul4Sem1/PIU/3DMap_Brasov_Proiect/backend/.venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "D:/Anul4Sem1/PIU/3DMap_Brasov_Proiect/backend/manage.py",
+        "runserver",
+        "8000",
+        "--noreload"
+      ],
+      "port": 8000
+    },
+    {
       "name": "angular-app",
       "runtimeExecutable": "npm.cmd",
-      "runtimeArgs": ["--prefix", "D:/Anul4Sem1/PIU/3DMap_Brasov_Proiect/frontend", "run", "start", "--", "--port", "4200"],
+      "runtimeArgs": [
+        "--prefix",
+        "D:/Anul4Sem1/PIU/3DMap_Brasov_Proiect/frontend",
+        "run",
+        "start",
+        "--",
+        "--port",
+        "4200"
+      ],
       "port": 4200
     }
   ]
