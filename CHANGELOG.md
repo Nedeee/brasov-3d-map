@@ -4,6 +4,17 @@ All notable changes are listed per milestone release. Format: [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-07 (M3 Map core, M4 Places experience)
+
+### Added
+- Interactive 3D map: day and night styles built from the design tokens, real building heights, terrain, hillshade and sky.
+- Camera controls, HUD, loading and error states with retry.
+- 21 places as accessible pins with category pictograms, hover highlight, anchored popup, live English and Romanian.
+- Choreographed select sequence; live theme and language switching.
+
+### Fixed
+- Building highlight no longer lights a whole block or stops at tile edges (issue #22).
+
 ## [0.1.0] - 2026-12-07 (M1 Design foundation)
 
 ### Added

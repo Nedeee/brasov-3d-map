@@ -1,0 +1,44 @@
+<div #container class="map" role="region" [attr.aria-label]="i18n.t('map.label')"></div>
+
+@if (status() === 'ready') {
+  <app-map-controls
+    [tilted]="tilted()"
+    [bearing]="camera().bearing"
+    (zoomIn)="zoomIn()"
+    (zoomOut)="zoomOut()"
+    (toggleTilt)="toggleTilt()"
+    (rotateLeft)="rotate(-30)"
+    (rotateRight)="rotate(30)"
+    (resetNorth)="resetNorth()"
+    (resetView)="resetView()"
+  />
+
+  <div class="hud" aria-hidden="true">
+    <span>{{ camera().lat.toFixed(4) }}°N {{ camera().lng.toFixed(4) }}°E</span>
+    <span>Z {{ camera().zoom.toFixed(1) }}</span>
+    <span>TILT {{ camera().pitch }}°</span>
+    <span>HDG {{ camera().bearing }}°</span>
+  </div>
+
+  @if (hintVisible()) {
+    <div class="hint" role="note">
+      <span>{{ i18n.t('hint.text') }}</span>
+      <button type="button" (click)="dismissHint()">{{ i18n.t('hint.dismiss') }}</button>
+    </div>
+  }
+}
+
+@if (status() === 'loading') {
+  <div class="overlay" role="status">
+    <span class="spinner" aria-hidden="true"></span>
+    <p>{{ i18n.t('loading') }}</p>
+  </div>
+}
+
+@if (status() === 'error') {
+  <div class="overlay" role="alert">
+    <h2>{{ i18n.t('mapError.title') }}</h2>
+    <p>{{ i18n.t('mapError.hint') }}</p>
+    <button type="button" class="primary" (click)="retry()">{{ i18n.t('error.retry') }}</button>
+  </div>
+}
