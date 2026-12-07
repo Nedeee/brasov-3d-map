@@ -1,0 +1,24 @@
+name: Feature / improvement
+description: A change to what the app does or how it looks and feels
+labels: ["type:feature"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be possible or better, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: A checklist someone else could verify.
+      placeholder: "- [ ] …"
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Design rationale
+      description: Why this approach? What alternatives were considered?
