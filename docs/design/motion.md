@@ -12,9 +12,9 @@ starts before the camera stops). Everything is built from a small set of duratio
 interrupted at any moment, and collapses to instant changes under `prefers-reduced-motion`, which is read
 **live**.
 
-## Audit of the v1 motion
+## Audit of the initial motion
 
-| Finding | v1 | Consequence |
+| Finding | Initial | Consequence |
 |---|---|---|
 | No system | Durations (300, 400, 600, 700, 1400, 1500 ms) hard-coded in eight places in `map.component.ts` | Inconsistent feel; every change is a hunt |
 | No choreography | Camera flies 1500 ms; the popup appears instantly | Pin, camera and popup feel like three unrelated events |

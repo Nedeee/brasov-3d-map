@@ -9,16 +9,16 @@
 
 The map ships with **two themes, day and night**, driven by `prefers-color-scheme`. Day is a natural,
 cartographic palette (cream land, soft green parks, blue water) and is the default look. Night is a refined
-version of the v1 "control room" look. The interface panels stay dark in both themes. Categories are
+"control room" look. The interface panels stay dark in both themes. Categories are
 identified **first by pictogram and second by colour**, because colour alone cannot be made reliable for
 seven categories under colour-blindness.
 
-## Why change anything: audit of the v1 palette
+## Why change anything: audit of the initial palette
 
 Measured with the same functions the validator uses (WCAG 2.x contrast, CIE Lab ΔE76, Machado 2009
 colour-blindness simulation at full severity).
 
-| Finding | v1 value | Consequence |
+| Finding | Initial value | Consequence |
 |---|---|---|
 | Text on panels | 13 to 17 : 1 (muted 7 : 1) | Fine, kept |
 | Pin vs tall buildings | 1.6 to 2.1 : 1 for six of seven categories (primary roads 1.3 to 1.7 : 1) | Pins vanish over tall buildings and main roads (needs 3 : 1) |
@@ -30,9 +30,9 @@ colour-blindness simulation at full severity).
 
 | | A. Night, refined | B. Daylight cartographic | C. Day and night (chosen) |
 |---|---|---|---|
-| Idea | Keep the v1 control-room look, fix pins | Light, natural map with dark instrument panels | B as the default theme, A as the dark theme |
+| Idea | Keep the initial control-room look, fix pins | Light, natural map with dark instrument panels | B as the default theme, A as the dark theme |
 | For | Continuity, dramatic glow | Readable in sunlight, natural map, tourists are usually outdoors | Both of B, plus a night mode that suits evening use and shows design maturity |
-| Against | Dark maps are hard to read outdoors in daylight | Loses the v1 identity | Doubles the colour verification work |
+| Against | Dark maps are hard to read outdoors in daylight | Loses the initial identity | Doubles the colour verification work |
 | Why not | | Chosen as part of C | |
 
 **Decision: C.** Tokens are defined per theme from the start, so the second theme is not a retrofit.
@@ -97,7 +97,7 @@ which is why the day pins are deep and the night pins are bright.
 | R6 | Map labels on their surface ≥ 4.5 : 1 |
 
 Result at acceptance: all rules pass in both themes. Closest category pair in the worst colour-blind mode:
-ΔE 16.6 (day, protanopia) and 19.3 (night, deuteranopia), against ΔE 3.5 for v1.
+ΔE 16.6 (day, protanopia) and 19.3 (night, deuteranopia), against ΔE 3.5 for the initial palette.
 The first run caught two real defects in the day theme (low buildings too close to land, ΔE 7.6; water label
 4.47 : 1); both were fixed before acceptance, which is the point of having the check.
 

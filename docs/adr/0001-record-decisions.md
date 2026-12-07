@@ -16,7 +16,7 @@ Each record states: context, the options considered, the decision, and the conse
 Small overhead per decision; in return, the rationale for the final presentation already exists.
 
 ## Decisions taken in Phase 0 (see GitHub issues for detail)
-- Rebuild from zero; the v1 spec is reference only.
+- The requirements baseline in `docs/spec/requirements.md` is reference only.
 - Stack kept: Angular + Django + MapLibre (course constraint).
 - GitHub Projects (not Linear/Notion) for planning: one developer, planning lives next to the code.
 - Accessibility checks via axe-core in Playwright rather than a paid MCP.

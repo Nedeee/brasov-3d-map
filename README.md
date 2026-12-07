@@ -58,9 +58,9 @@ python tools/palette_check.py                 # colour rules (docs/design/colour
 ## Documentation
 | Where | What |
 |---|---|
-| [`docs/spec/v1-original.md`](docs/spec/v1-original.md) | Specification of the first attempt (reference only) |
+| [`docs/spec/requirements.md`](docs/spec/requirements.md) | Requirements baseline (reference only) |
 | [`docs/design-rationale.md`](docs/design-rationale.md) | **The graded write-up**: decisions, alternatives, evidence |
-| [`docs/spec/v2-as-built.md`](docs/spec/v2-as-built.md) | What exists, and what changed from v1 |
+| [`docs/spec/as-built.md`](docs/spec/as-built.md) | What exists, and the status of each requirement |
 | [`docs/design/`](docs/design/) | Detailed records: colour, motion, typography, pictograms |
 | [`docs/accessibility.md`](docs/accessibility.md), [`docs/performance.md`](docs/performance.md), [`docs/security.md`](docs/security.md) | Quality: what was checked, measured and left undone |
 | [`docs/api.md`](docs/api.md) | The read-only API |

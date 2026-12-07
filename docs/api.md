@@ -44,6 +44,6 @@ Returns every place with both languages, so the UI can switch language without a
 `--prune` also deletes places that are no longer in the file.
 
 **Provenance.** Coordinates, addresses and opening hours were looked up in OpenStreetMap (Nominatim) for the
-first version of the project; descriptions are short hand-written summaries. They still need a human
+initial dataset; descriptions are short hand-written summaries. They still need a human
 fact-check (issue #14), in particular the University address and coordinates, the First Romanian School
 hours, and any figures quoted in descriptions.

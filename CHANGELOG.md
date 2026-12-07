@@ -7,7 +7,7 @@ All notable changes are listed per milestone release. Format: [Keep a Changelog]
 ## [1.0.0] - 2026-12-07 (M7 Quality and delivery)
 
 ### Added
-- `docs/design-rationale.md` (the graded write-up), `docs/spec/v2-as-built.md`, `docs/security.md`, README with screenshots, screenshot script.
+- `docs/design-rationale.md` (the graded write-up), `docs/spec/as-built.md`, `docs/security.md`, README with screenshots, screenshot script.
 - Dependabot for npm and pip.
 
 ### Changed

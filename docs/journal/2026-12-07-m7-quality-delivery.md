@@ -6,7 +6,7 @@
   warnings, a strict Content-Security-Policy verified with zero violations (this required turning off inline critical CSS),
   Dependabot extended to npm and pip.
 - **Design rationale** (`docs/design-rationale.md`): the graded write-up that ties every decision to its alternatives and its evidence.
-- **As-built overview** (`docs/spec/v2-as-built.md`), updated README with screenshots, and `frontend/scripts/screenshots.mjs` that regenerates them.
+- **As-built overview** (`docs/spec/as-built.md`), updated README with screenshots, and `frontend/scripts/screenshots.mjs` that regenerates them.
 - Playwright and axe were completed in M6 and run as a CI job.
 
 ## Not done, on purpose

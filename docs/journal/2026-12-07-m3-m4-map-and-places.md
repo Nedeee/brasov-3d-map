@@ -18,7 +18,7 @@
 - **Building highlight (issue #22).** The vector tiles contain "merged" MultiPolygons (one had 954 rings) next to real
   buildings with ids. Highlighting the whole feature lit a whole neighbourhood. Now: a merged block shrinks to the
   one polygon under the pin, and a real building split by tile edges is stitched back from every loaded piece with the
-  same id. This fixes the partial glow noted in the v1 spec.
+  same id. This fixes the partial glow.
 - **Two DEM sources** (terrain and hillshade) because MapLibre warns and renders worse when they share one.
 - **Popup height** is limited to the room above the pin, so a tall popup never slides under the top bar when tilted.
 - **Phones**: the theme switch becomes icon-only so the top bar stays on one row.

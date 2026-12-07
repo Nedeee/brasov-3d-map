@@ -1,7 +1,7 @@
 # Brașov 3D Map: project guide for Claude
 
 Interactive 3D map of Brașov for tourists. University UI/UX project: **graded on design quality and the
-reasoning behind it**. The v1 spec (`docs/spec/v1-original.md`) is reference only; this is a rebuild from zero.
+reasoning behind it**. The requirements baseline (`docs/spec/requirements.md`) is reference only.
 
 ## Stack (course constraint)
 Angular 22 (standalone, signals, zoneless, OnPush) · MapLibre GL JS · Django 6 read-only API · SQLite (PostgreSQL optional).
