@@ -1,0 +1,23 @@
+name: Design decision
+description: A UI/UX choice that needs to be made and recorded
+labels: ["type:design", "status:needs-rationale"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+      description: What needs deciding (colour, motion, layout, interaction…)?
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options considered
+      description: Two or three concrete alternatives with trade-offs.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+      description: Accessibility, performance, EN/RO, mobile, etc.

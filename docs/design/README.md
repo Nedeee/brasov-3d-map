@@ -1,0 +1,11 @@
+# Design rationale
+
+Living record of **why** the interface looks and behaves the way it does. Each file is filled in during
+milestone M1 onwards; every entry lists the decision, the alternatives, the reasoning and a screenshot.
+
+| File | Scope | Filled in |
+|---|---|---|
+| `colour.md` | Palette, contrast ratios, colour-blind safety, category colours | M1 |
+| `tokens.md` | Spacing, radii, elevation, typography scale | M1 |
+| `motion.md` | Easing, durations, choreography, reduced-motion behaviour | M1 / M5 |
+| `rationale.md` | Cross-cutting decisions and trade-offs | ongoing |

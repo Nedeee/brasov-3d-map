@@ -1,0 +1,37 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Claude Code local-only files
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Backend (Django)
+backend/.venv/
+backend/db.sqlite3
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Frontend (Angular)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+playwright-report/
+test-results/
+
+# Data pipeline raw dumps
+tools/osm_raw.json
