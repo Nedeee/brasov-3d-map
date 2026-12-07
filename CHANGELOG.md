@@ -4,6 +4,16 @@ All notable changes are listed per milestone release. Format: [Keep a Changelog]
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-07 (M7 Quality and delivery)
+
+### Added
+- `docs/design-rationale.md` (the graded write-up), `docs/spec/v2-as-built.md`, `docs/security.md`, README with screenshots, screenshot script.
+- Dependabot for npm and pip.
+
+### Changed
+- Django admin is off unless `DJANGO_DEBUG=1` or `DJANGO_ADMIN=1`; production defaults to HTTPS (redirect, secure cookies, HSTS).
+- The production build no longer inlines critical CSS, so a strict Content-Security-Policy works.
+
 ## [0.6.0] - 2026-12-07 (M6 Accessibility and performance)
 
 ### Added

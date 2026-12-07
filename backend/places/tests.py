@@ -80,3 +80,11 @@ class PlacesApiTests(TestCase):
 
     def test_health(self):
         self.assertEqual(self.client.get('/api/health/').json(), {'status': 'ok'})
+
+    def test_admin_route_exists_only_when_enabled(self):
+        from django.conf import settings
+
+        from config import urls
+
+        routed = any(str(entry.pattern) == 'admin/' for entry in urls.urlpatterns)
+        self.assertEqual(routed, settings.ENABLE_ADMIN)

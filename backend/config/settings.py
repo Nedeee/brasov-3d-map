@@ -32,6 +32,9 @@ def _flag(name: str, default: bool = False) -> bool:
 
 DEBUG = _flag('DJANGO_DEBUG')
 
+# The admin is a login surface a read-only public map does not need: on by default only in development.
+ENABLE_ADMIN = _flag('DJANGO_ADMIN', DEBUG)
+
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '')
 if not SECRET_KEY:
     if DEBUG:
@@ -116,5 +119,12 @@ X_FRAME_OPTIONS = 'DENY'
 SECURE_REFERRER_POLICY = 'same-origin'
 
 if not DEBUG:
-    SESSION_COOKIE_SECURE = _flag('DJANGO_SECURE_COOKIES', True)
-    CSRF_COOKIE_SECURE = _flag('DJANGO_SECURE_COOKIES', True)
+    # Production defaults assume HTTPS. Set DJANGO_HTTPS=0 only for a plain-HTTP test deployment.
+    _https = _flag('DJANGO_HTTPS', True)
+    SESSION_COOKIE_SECURE = _https
+    CSRF_COOKIE_SECURE = _https
+    SECURE_SSL_REDIRECT = _https
+    SECURE_HSTS_SECONDS = int(os.environ.get('DJANGO_HSTS_SECONDS', '31536000')) if _https else 0
+    if _flag('DJANGO_BEHIND_PROXY'):
+        # The reverse proxy terminates TLS and sets X-Forwarded-Proto.
+        SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
