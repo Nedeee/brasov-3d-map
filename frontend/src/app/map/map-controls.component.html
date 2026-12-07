@@ -1,0 +1,70 @@
+<div class="controls" role="group" [attr.aria-label]="i18n.t('controls.label')">
+  <div class="group">
+    <button
+      type="button"
+      (click)="zoomIn.emit()"
+      [attr.aria-label]="i18n.t('controls.zoomIn')"
+      [title]="i18n.t('controls.zoomIn')"
+    >
+      <app-icon [node]="icons.Plus" />
+    </button>
+    <button
+      type="button"
+      (click)="zoomOut.emit()"
+      [attr.aria-label]="i18n.t('controls.zoomOut')"
+      [title]="i18n.t('controls.zoomOut')"
+    >
+      <app-icon [node]="icons.Minus" />
+    </button>
+  </div>
+
+  <div class="group">
+    <button
+      type="button"
+      class="mono"
+      (click)="toggleTilt.emit()"
+      [attr.aria-label]="tilted() ? i18n.t('controls.tilt2d') : i18n.t('controls.tilt3d')"
+      [title]="tilted() ? i18n.t('controls.tilt2d') : i18n.t('controls.tilt3d')"
+    >
+      {{ tilted() ? '2D' : '3D' }}
+    </button>
+    <button
+      type="button"
+      (click)="rotateLeft.emit()"
+      [attr.aria-label]="i18n.t('controls.rotateLeft')"
+      [title]="i18n.t('controls.rotateLeft')"
+    >
+      <app-icon [node]="icons.RotateCcw" />
+    </button>
+    <button
+      type="button"
+      (click)="rotateRight.emit()"
+      [attr.aria-label]="i18n.t('controls.rotateRight')"
+      [title]="i18n.t('controls.rotateRight')"
+    >
+      <app-icon [node]="icons.RotateCw" />
+    </button>
+    <button
+      type="button"
+      class="compass"
+      (click)="resetNorth.emit()"
+      [attr.aria-label]="i18n.t('controls.resetNorth')"
+      [title]="i18n.t('controls.resetNorth')"
+    >
+      <span class="needle" [style.transform]="needleTurn()"
+        ><app-icon [node]="icons.Navigation" [size]="18"
+      /></span>
+    </button>
+  </div>
+
+  <div class="group">
+    <button
+      type="button"
+      (click)="resetView.emit()"
+      [attr.aria-label]="i18n.t('controls.resetView')"
+      [title]="i18n.t('controls.resetView')"
+    >
+      <app-icon [node]="icons.Home" />
+    </button>
+  </div>
+</div>

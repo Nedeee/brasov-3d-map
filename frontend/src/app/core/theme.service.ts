@@ -1,4 +1,4 @@
-import { Injectable, computed, effect, signal } from '@angular/core';
+import { Injectable, computed, signal } from '@angular/core';
 
 export type ThemePreference = 'auto' | 'day' | 'night';
 export type Theme = 'day' | 'night';
@@ -31,20 +31,23 @@ export class ThemeService {
 
   constructor() {
     this.dark?.addEventListener('change', (event) => this.systemDark.set(event.matches));
-    effect(() => {
-      const pref = this.preference();
-      const root = document.documentElement;
-      if (pref === 'auto') delete root.dataset['theme'];
-      else root.dataset['theme'] = pref;
-      try {
-        localStorage.setItem(STORAGE_KEY, pref);
-      } catch {
-        /* storage unavailable */
-      }
-    });
+    this.apply(this.preference());
   }
 
+  /** Applies the preference to the document immediately, so readers of the CSS tokens see it at once. */
   set(preference: ThemePreference): void {
     this.preference.set(preference);
+    this.apply(preference);
+  }
+
+  private apply(pref: ThemePreference): void {
+    const root = document.documentElement;
+    if (pref === 'auto') delete root.dataset['theme'];
+    else root.dataset['theme'] = pref;
+    try {
+      localStorage.setItem(STORAGE_KEY, pref);
+    } catch {
+      /* storage unavailable */
+    }
   }
 }

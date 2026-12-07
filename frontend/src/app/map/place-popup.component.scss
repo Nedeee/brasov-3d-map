@@ -1,0 +1,113 @@
+.card {
+  position: relative;
+  padding: var(--space-4);
+  color: var(--text);
+  background: var(--panel);
+  border-radius: var(--radius-lg);
+  border-top: 3px solid var(--cat);
+  max-height: min(70dvh, calc(100dvh - 150px), var(--popup-max-h, 70dvh));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.cat-history {
+  --cat: var(--cat-history);
+}
+.cat-religion {
+  --cat: var(--cat-religion);
+}
+.cat-museum {
+  --cat: var(--cat-museum);
+}
+.cat-nature {
+  --cat: var(--cat-nature);
+}
+.cat-education {
+  --cat: var(--cat-education);
+}
+.cat-transport {
+  --cat: var(--cat-transport);
+}
+.cat-culture {
+  --cat: var(--cat-culture);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.badge {
+  padding: 2px 10px;
+  border: 1px solid var(--cat);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--cat-ink, #fff);
+  background: color-mix(in srgb, var(--cat) 28%, var(--panel));
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -6px -8px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+
+  &:hover {
+    background: rgba(94, 234, 212, 0.16);
+    color: #fff;
+  }
+}
+
+h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 650;
+  line-height: var(--leading-tight);
+  color: #fff;
+}
+
+.description {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+dl {
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--panel-border);
+}
+
+dt {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+dd {
+  margin: 2px 0 0;
+  font-size: var(--text-sm);
+
+  &.missing {
+    color: var(--text-muted);
+  }
+}

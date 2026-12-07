@@ -1,0 +1,233 @@
+// Map-owned DOM (markers and popups live outside Angular's component styles).
+
+.pin-wrap {
+  z-index: 1;
+
+  &:hover,
+  &:focus-within {
+    z-index: 5;
+  }
+}
+
+.pin {
+  --state: 1;
+  position: relative;
+  display: block;
+  width: 32px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transform: translateX(calc(var(--spread-x, 0px) * var(--spread, 0)))
+    scale(calc(var(--pin-scale, 1) * var(--state)));
+  transition: transform var(--dur-fast) var(--ease-out);
+  filter: drop-shadow(0 2px 3px rgba(4, 12, 20, 0.4));
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -6px -8px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    --state: 1.2;
+  }
+
+  &.active {
+    --state: 1.25;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    .pin-body {
+      stroke: var(--accent);
+      stroke-width: 3.5;
+    }
+  }
+}
+
+.pin--history {
+  --cat: var(--cat-history);
+}
+.pin--religion {
+  --cat: var(--cat-religion);
+}
+.pin--museum {
+  --cat: var(--cat-museum);
+}
+.pin--nature {
+  --cat: var(--cat-nature);
+}
+.pin--education {
+  --cat: var(--cat-education);
+}
+.pin--transport {
+  --cat: var(--cat-transport);
+}
+.pin--culture {
+  --cat: var(--cat-culture);
+}
+
+.pin-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.pin-body {
+  fill: var(--cat);
+  stroke: var(--pin-ring);
+  stroke-width: 2.5;
+}
+
+.pin-pulse {
+  fill: none;
+  stroke: var(--cat);
+  stroke-width: 2;
+  opacity: 0;
+  transform-origin: 16px 15px;
+}
+
+.pin.active .pin-pulse {
+  animation: pin-pulse 1.6s var(--ease-out) 3;
+}
+
+.pin-icon {
+  position: absolute;
+  top: 8px;
+  left: 9px;
+  color: var(--pin-glyph);
+  pointer-events: none;
+}
+
+.pin-tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  padding: 4px 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: #fff;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  transition: opacity var(--dur-instant) linear;
+}
+
+.pin:hover:not(.active) .pin-tip,
+.pin:focus-visible:not(.active) .pin-tip {
+  opacity: 1;
+}
+
+@keyframes pin-pulse {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin.active .pin-pulse {
+    animation: none;
+    opacity: 0.9;
+    transform: scale(1.25);
+  }
+}
+
+// Popup chrome
+.place-popup {
+  max-width: min(360px, 88vw) !important;
+  z-index: 4;
+
+  .maplibregl-popup-content {
+    padding: 0;
+    background: transparent;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-panel);
+    animation:
+      popup-fade var(--dur-fade) var(--ease-out),
+      popup-rise var(--dur-base) var(--ease-out);
+  }
+
+  &.closing .maplibregl-popup-content {
+    animation: popup-fade-out calc(var(--dur-fast) + 0ms) var(--ease-in) forwards;
+  }
+
+  &.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+  &.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+  &.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip {
+    border-top-color: var(--panel);
+  }
+
+  &.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+  &.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+  &.maplibregl-popup-anchor-top-right .maplibregl-popup-tip {
+    border-bottom-color: var(--panel);
+  }
+
+  &.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+    border-right-color: var(--panel);
+  }
+
+  &.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+    border-left-color: var(--panel);
+  }
+}
+
+@keyframes popup-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes popup-rise {
+  from {
+    translate: 0 8px;
+  }
+}
+
+@keyframes popup-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+// Attribution, restyled to match the panels (selectors are specific enough to beat MapLibre's own stylesheet)
+.maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  margin: 0 0 var(--space-2) var(--space-2);
+  color: var(--text-muted);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+
+  a {
+    color: var(--text);
+  }
+
+  .maplibregl-ctrl-attrib-button {
+    background-color: transparent;
+    filter: invert(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib {
+    max-width: calc(100% - var(--target) - 3 * var(--space-3));
+  }
+}

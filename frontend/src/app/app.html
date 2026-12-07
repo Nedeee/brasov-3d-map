@@ -13,9 +13,11 @@
         <button
           type="button"
           [attr.aria-pressed]="themeService.preference() === option.value"
+          [title]="i18n.t(option.key)"
           (click)="themeService.set(option.value)"
         >
-          {{ i18n.t(option.key) }}
+          <app-icon [node]="option.icon" [size]="16" />
+          <span class="label">{{ i18n.t(option.key) }}</span>
         </button>
       }
     </div>
@@ -34,4 +36,23 @@
   </div>
 </header>
 
-<main class="stage" [attr.aria-label]="i18n.t('map.label')"></main>
+<main class="stage">
+  @switch (places.state()) {
+    @case ('ready') {
+      <app-map />
+    }
+    @case ('error') {
+      <div class="status" role="alert">
+        <h2>{{ i18n.t('error.title') }}</h2>
+        <p>{{ i18n.t('error.hint') }}</p>
+        <button type="button" (click)="places.load()">{{ i18n.t('error.retry') }}</button>
+      </div>
+    }
+    @default {
+      <div class="status" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <p>{{ i18n.t('loading') }}</p>
+      </div>
+    }
+  }
+</main>

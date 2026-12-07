@@ -1,0 +1,26 @@
+<article
+  class="card"
+  [class]="'card cat-' + place().category"
+  [attr.aria-labelledby]="'popup-title-' + place().slug"
+>
+  <header>
+    <span class="badge">{{ i18n.category(place().category) }}</span>
+    <button
+      type="button"
+      class="close"
+      (click)="closed.emit()"
+      [attr.aria-label]="i18n.t('popup.close')"
+      [title]="i18n.t('popup.close')"
+    >
+      <app-icon [node]="closeIcon" [size]="18" />
+    </button>
+  </header>
+  <h2 [id]="'popup-title-' + place().slug">{{ name() }}</h2>
+  <p class="description">{{ description() }}</p>
+  <dl>
+    <dt>{{ i18n.t('popup.address') }}</dt>
+    <dd>{{ place().address }}, Brașov</dd>
+    <dt>{{ i18n.t('popup.hours') }}</dt>
+    <dd [class.missing]="!hours()">{{ hours() || i18n.t('popup.hoursMissing') }}</dd>
+  </dl>
+</article>
