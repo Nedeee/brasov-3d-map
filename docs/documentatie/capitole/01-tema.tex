@@ -1,55 +1,33 @@
 \section{Tema proiectului}
 
 \subsection{Enunț}
-Proiectul constă în realizarea unei aplicații web cu o \textbf{hartă 3D interactivă a Brașovului}, destinată turiștilor. Vizitatorul vede orașul de sus, îl poate înclina și roti, apoi descoperă cele 21 de obiective turistice alese: unde se află, cum sunt așezate în oraș, ce reprezintă și, dacă informația există, când sunt deschise.
+Proiectul constă în realizarea unei aplicații web cu o \textbf{hartă 3D interactivă a Brașovului}, destinată turiștilor. Vizitatorul vede orașul de sus, îl poate înclina și roti, apoi descoperă cele 21 de obiective turistice alese: unde se află, ce reprezintă și, dacă informația există, când sunt deschise.
 
-Lucrarea este un proiect universitar de interfață cu utilizatorul, notat atât pe \emph{calitatea interfeței}, cât și pe \emph{justificarea deciziilor de design}. De aceea, în această documentație fiecare alegere vizibilă (culori, pictograme, mișcare, organizarea ecranului) apare împreună cu alternativele luate în calcul, motivul alegerii și dovada că ea funcționează (o măsurătoare sau un test).
-
-Dezvoltarea a urmat un proces iterativ: pentru fiecare aspect al interfeței (culoare, mișcare, organizarea ecranului) s-au măsurat punctele slabe ale soluției de pornire, s-au comparat alternative concrete și alegerea finală a fost verificată printr-o măsurătoare sau un test.
+Lucrarea este un proiect universitar de interfață cu utilizatorul, notat atât pe \emph{calitatea interfeței}, cât și pe \emph{justificarea deciziilor de design}. De aceea, fiecare alegere vizibilă (culori, pictograme, mișcare, organizarea ecranului) apare în această documentație împreună cu alternativele luate în calcul, motivul alegerii și modul în care a fost verificată.
 
 \subsection{Prezentare generală}
 Scopul aplicației este ca un turist să înțeleagă orașul dintr-o privire, fără cont, fără configurări și fără zgomot vizual. Harta ocupă tot ecranul, iar elementele de interfață plutesc deasupra ei. Funcționalitățile principale sunt:
 
 \begin{itemize}
-  \item \textbf{Harta 3D:} relief real, clădiri extrudate din OpenStreetMap cu înălțimile lor reale, drumuri, ape și etichete. Implicit vederea este de sus (2D); inclinarea, rotirea și zoom-ul se fac cu mouse-ul, cu degetele, de la tastatură sau cu butoanele de pe ecran.
-  \item \textbf{Obiective turistice:} 21 de locuri în 7 categorii, marcate cu pini care au o pictogramă pentru fiecare categorie. La trecerea cursorului apar numele locului și clădirea luminată. La selectare apare un popup ancorat de loc, cu descriere, adresă și program.
-  \item \textbf{Două limbi și două teme:} engleză și română, respectiv tema de zi și cea de noapte (cu opțiunea „automat”, care urmează sistemul). Ambele se schimbă instantaneu, fără reîncărcare și fără a închide popup-ul deschis.
-  \item \textbf{Lista locurilor:} o alternativă accesibilă la hartă, cu toate cele 21 de locuri și un filtru pe categorii.
-  \item \textbf{Mișcare calmă:} animații scurte, care pot fi întrerupte oricând și care respectă setarea \emph{reduced motion} a utilizatorului, citită în timp real.
+  \item \textbf{Harta 3D:} relief real și clădiri cu înălțimile lor reale. Implicit vederea este de sus; harta se poate înclina, roti și mări cu mouse-ul, cu degetele, de la tastatură sau cu butoanele de pe ecran.
+  \item \textbf{Obiective turistice:} 21 de locuri în 7 categorii, marcate cu pini care au o pictogramă pentru fiecare categorie. La trecerea cursorului apar numele locului și clădirea luminată; la selectare apare un popup cu descriere, adresă și program.
+  \item \textbf{Două limbi și două teme:} engleză și română, tema de zi și cea de noapte (sau „automat”, care urmează sistemul). Ambele se schimbă instantaneu.
+  \item \textbf{Lista locurilor:} o alternativă accesibilă la hartă, cu un filtru pe categorii.
+  \item \textbf{Mișcare calmă:} animații scurte, care respectă setarea de mișcare redusă a utilizatorului.
 \end{itemize}
 
-\figscreen{01-overview-day.png}{Vedere de ansamblu a aplicației în tema de zi: harta de sus, bara de sus cu limba și tema, controalele camerei în dreapta și pinii obiectivelor.}{Vedere de ansamblu, tema de zi}{fig:overview-day}
-
-Tabelul~\ref{tab:cerinte} listează cerințele funcționale și starea lor la predare.
-
-\begin{table}[htbp]
-\centering
-\caption{Cerințele funcționale și starea lor.}\label{tab:cerinte}
-\small
-\begin{tabularx}{\tw}{@{}L{4.1cm}Y@{}}
-\toprule
-\rowcolor{navy}\th{Cerință funcțională} & \th{Stare}\\
-\midrule
-Hartă, clădiri, relief, vedere de sus, zoom, deplasare, rotire, înclinare & Realizat. Stilul și paleta sunt construite din token-uri de design.\\
-\rowa Busolă, revenire la vedere, indicator de poziție (HUD) & Realizat.\\
-Pini, tooltip, evidențiere, popup, un singur popup deschis & Realizat. Evidențierea acoperă exact o clădire (blocurile unite și marginile plăcilor sunt tratate corect).\\
-\rowa Popup care urcă la înclinare, desfacerea pinilor suprapuși & Realizat. Înălțimea popup-ului se adaptează, ca să nu alunece sub bara de sus.\\
-Română și engleză, schimbare live, persistență & Realizat.\\
-\rowa Indiciu de utilizare, stări de încărcare și de eroare cu reîncercare & Realizat. Indiciul este reținut după ce a fost închis.\\
-\bottomrule
-\end{tabularx}
-\end{table}
+\figscreen{01-overview-day.png}{Vedere de ansamblu a aplicației în tema de zi: harta de sus, bara cu limba și tema, controalele camerei în dreapta și pinii obiectivelor.}{Vedere de ansamblu, tema de zi}{fig:overview-day}
 
 \subsection{Publicul țintă și scenariul de utilizare}
-Utilizatorul-tip este un turist aflat la prima vizită în Brașov, pe telefon, pe stradă, sau pe laptop, la hotel. Nu cunoaște orașul și nu vrea să se înregistreze, să citească instrucțiuni sau să înțeleagă termeni tehnici. Din această descriere au rezultat patru situații de utilizare, care au condus deciziile de design din capitolul~\ref{sec:design}:
+Utilizatorul-tip este un turist aflat la prima vizită în Brașov, pe telefon, pe stradă, sau pe laptop, la hotel. Nu cunoaște orașul și nu vrea să se înregistreze sau să citească instrucțiuni. Din această descriere au rezultat patru situații de utilizare, care au condus deciziile de design din capitolul~\ref{sec:design}:
 
 \begin{enumerate}[label=\textbf{\color{teal}\arabic*.}]
   \item \textbf{„Ce este în jurul meu?”} Deschide aplicația și vede imediat toți pinii, pe o hartă din care se citește forma orașului.
   \item \textbf{„Ce este clădirea asta?”} Trece cursorul sau atinge un pin; numele apare, iar clădirea se luminează. Selectarea deschide popup-ul cu descrierea.
-  \item \textbf{„Pot ajunge acolo, este deschis?”} Citește adresa și programul din popup. Când programul nu este cunoscut, aplicația spune cinstit „Nespecificat, verifică la fața locului” în loc să lase un spațiu gol.
-  \item \textbf{„Nu pot folosi harta.”} Persoanele care folosesc un cititor de ecran sau tastatura găsesc toate locurile în lista ordonată alfabetic, cu același conținut ca popup-ul.
+  \item \textbf{„Pot ajunge acolo, este deschis?”} Citește adresa și programul din popup. Când programul nu este cunoscut, aplicația spune cinstit „Nespecificat, verifică la fața locului”.
+  \item \textbf{„Nu pot folosi harta.”} Persoanele care folosesc un cititor de ecran sau tastatura găsesc toate locurile în lista ordonată alfabetic.
 \end{enumerate}
 
 \begin{nota}[Consecințe pentru design]
-Pentru că turiștii folosesc de obicei aplicația \emph{afară, la lumina zilei}, tema de zi este cea implicită. Pentru că hărțile nu pot fi citite de un cititor de ecran, există lista. Pentru că unii vizitatori sunt daltoniști, categoria unui loc nu este transmisă doar prin culoare.
+Pentru că turiștii folosesc de obicei aplicația \emph{afară, la lumina zilei}, tema de zi este cea implicită. Pentru că o hartă nu poate fi citită de un cititor de ecran, există lista. Pentru că unii vizitatori sunt daltoniști, categoria unui loc nu este transmisă doar prin culoare.
 \end{nota}
