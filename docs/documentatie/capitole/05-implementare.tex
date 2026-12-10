@@ -3,45 +3,29 @@
 Implementarea urmărește aceeași separare ca arhitectura: datele vin de la backend, iar tot ce ține de hartă, de interacțiune și de aspect se petrece în browser. Subcapitolele următoare descriu modulele în ordinea în care le întâlnește utilizatorul.
 
 \subsection{Harta 3D și camera}
-Harta este desenată de MapLibre GL JS 6, încărcat la cerere. Stilul hărții nu este un fișier fix, ci este \textbf{construit în cod din token-urile de design} (\cod{map-style.ts}, \cod{palette.ts}), separat pentru fiecare temă. Astfel, culorile terenului, ale apelor, ale parcurilor și ale etichetelor sunt exact cele validate în capitolul~\ref{sec:design}. Harta include clădiri extrudate cu înălțimile lor reale din OpenStreetMap, relief și umbrirea versanților din plăcile de elevație, drumuri, ape, etichete (care urmează limba interfeței) și cer.
+Harta este desenată de MapLibre GL JS, încărcat la cerere. Stilul hărții este \textbf{construit în cod din token-urile de design}, separat pentru fiecare temă, deci culorile terenului, ale apelor, ale parcurilor și ale etichetelor sunt exact cele alese în capitolul~\ref{sec:design}. Harta include clădiri cu înălțimile lor reale din OpenStreetMap, relief cu umbrirea versanților, drumuri, ape și cer; etichetele urmează limba interfeței.
 
-Camera pornește implicit din vederea de sus. Controalele din dreapta oferă zoom, rotire cu 30°, revenire la nord, comutatorul 2D/3D (înclinare în 600~ms) și revenirea la vederea inițială; un indicator (HUD) afișează coordonatele, zoom-ul, înclinarea și orientarea. La prima încărcare, camera se așază o singură dată, în 1600~ms, dintr-o vedere ușor înclinată în vederea de sus. Sub \emph{reduced motion}, harta se deschide direct în vederea finală.
+Camera pornește din vederea de sus. Controalele din dreapta oferă zoom, rotire, revenire la nord, comutatorul 2D/3D și revenirea la vederea inițială, iar un indicator afișează coordonatele, zoom-ul și înclinarea. La prima încărcare, camera se așază o singură dată dintr-o vedere ușor înclinată în vederea de sus. Aplicația are și stări clare pentru încărcare și pentru eroare, cu buton de reîncercare.
 
-\figscreen{04-tilt-night.png}{Vedere înclinată (60°) în tema de noapte: relieful și clădirile apar în perspectivă, iar pinii rămân lizibili.}{Vedere înclinată, tema de noapte}{fig:tilt-noapte}
-
-Aplicația are și stări explicite pentru încărcare (\cod{role="status"}) și pentru eroare (\cod{role="alert"}), cu buton de reîncercare. Un test verifică și cazul în care harta nu răspunde deloc: după 20 de secunde apare mesajul de eroare al hărții.
+\figscreen{04-tilt-night.png}{Vedere înclinată în tema de noapte: relieful și clădirile apar în perspectivă, iar pinii rămân lizibili.}{Vedere înclinată, tema de noapte}{fig:tilt-noapte}
 
 \subsection{Pini, evidențierea clădirii și popup-ul}
-\textbf{Pinii} sunt 21 de butoane DOM obișnuite, nu desene în canvas. Asta le dă gratuit tastatura, focusul vizibil și nume accesibile localizate. Fiecare pin are forma de picătură, pictograma categoriei și un inel. La apariție, pinii intră eșalonat, iar la hover sau focus se ridică și cresc ușor.
+\textbf{Pinii} sunt 21 de butoane obișnuite, nu desene în harta propriu-zisă. Asta le dă gratuit tastatura, focusul vizibil și nume accesibile. Fiecare pin are forma de picătură, pictograma categoriei și un inel; la apariție, pinii intră pe rând, iar la hover sau focus se ridică ușor.
 
-\textbf{Evidențierea clădirii.} La trecerea cursorului, la focus, la selectare și la sfârșitul unei mișcări a hărții, aplicația caută clădirea de sub pin și o luminează. Evidențierea acoperă exact o clădire; cazurile dificile (blocurile unite și marginile plăcilor de hartă) sunt tratate explicit (problema \#22), iar interogarea se face doar la evenimentele enumerate, nu la fiecare cadru.
+\textbf{Evidențierea clădirii.} La trecerea cursorului, la focus și la selectare, clădirea de sub pin se luminează. Evidențierea acoperă exact o clădire; cazurile dificile (blocurile unite și marginile plăcilor de hartă) sunt tratate explicit (problema \#22).
 
-\textbf{Popup-ul.} Este ancorat de loc și urmărește camera la fiecare cadru, deci se ridică odată cu înclinarea. Înălțimea lui se adaptează, ca să nu alunece sub bara de sus. Este un \cod{dialog} cu nume (legat de titlul locului prin \cod{aria-labelledby}) și primește focusul la deschidere, deci cititorul de ecran anunță locul înainte de controale. Pinii care coincid se desfac în evantai de la zoom 15,5 în sus. Textul popup-ului este interpolare Angular, iar tooltip-ul pinului folosește \cod{textContent}, deci conținutul din date nu poate injecta cod HTML.
+\textbf{Popup-ul} este ancorat de loc și urmărește camera, deci se ridică odată cu înclinarea. Înălțimea lui se adaptează, ca să nu alunece sub bara de sus. Este un dialog cu nume și primește focusul la deschidere, deci cititorul de ecran anunță locul înainte de controale. Pinii care coincid se desfac în evantai la un zoom mai mare.
 
 \subsection{Lista locurilor și filtrarea}
-Butonul „Locuri” din bara de sus deschide lista tuturor celor 21 de locuri, ordonate alfabetic în limba curentă. Un filtru pe categorii (cu aceleași pictograme ca pe hartă) ascunde și pinii corespunzători, iar un contor în timp real (\cod{role="status"}) anunță câte locuri sunt afișate. Selectarea unui loc din listă are același efect ca selectarea pinului, iar la închidere focusul revine la intrarea din listă.
+Butonul „Locuri” din bara de sus deschide lista celor 21 de locuri, ordonate alfabetic în limba curentă. Un filtru pe categorii (cu aceleași pictograme ca pe hartă) ascunde și pinii corespunzători, iar un contor anunță câte locuri sunt afișate. Selectarea unui loc din listă are același efect ca selectarea pinului.
 
-\figscreen{05-list-popup-ro.png}{Lista locurilor în română, cu filtrul pe categorii și un loc selectat (Biserica Neagră), în tema de noapte. Toate intrările sunt butoane care se pot folosi de la tastatură.}{Lista locurilor în română}{fig:lista}
+\figscreen{05-list-popup-ro.png}{Lista locurilor în română, cu filtrul pe categorii și un loc selectat (Biserica Neagră), în tema de noapte.}{Lista locurilor în română}{fig:lista}
 
 \subsection{Schimbarea limbii și a temei în timp real}
-Limba și tema sunt gestionate de două servicii (\cod{I18nService} și \cod{ThemeService}), iar traducerile sunt într-un singur fișier tipizat. Ambele schimbări sunt instantanee: nu se reîncarcă pagina, nu se închide popup-ul și nu se face o nouă cerere de rețea, pentru că API-ul trimite deja ambele limbi. Atributul \cod{<html lang>} urmează limba interfeței, iar butoanele de limbă au propriul atribut \cod{lang}. Tema „automat” urmărește în timp real \cod{prefers-color-scheme}, iar preferințele (limba, tema, indiciul închis) se salvează în \cod{localStorage}. Teste unitare verifică traducerile, iar un test end-to-end schimbă limba cu un popup deschis.
+Limba și tema se schimbă instantaneu: pagina nu se reîncarcă, popup-ul rămâne deschis și nu se face nicio cerere nouă, pentru că API-ul trimite deja ambele limbi. Tema „automat” urmărește setarea sistemului, iar preferințele (limba, tema, indiciul închis) se salvează în browser. Teste automate verifică traducerile și schimbarea limbii cu un popup deschis.
 
 \subsection{API-ul Django și setul de date}
-API-ul expune două puncte de acces (tabelul~\ref{tab:api}) și răspunde la alte metode cu \cod{405}. Lista locurilor poartă antetul \cod{Cache-Control: public, max-age=300}.
-
-\begin{table}[htbp]
-\centering
-\caption{Punctele de acces ale API-ului.}\label{tab:api}
-\small
-\begin{tabularx}{\tw}{@{}L{3.6cm}L{2.0cm}Y@{}}
-\toprule
-\rowcolor{navy}\th{Cale} & \th{Metode} & \th{Răspuns}\\
-\midrule
-\cod{/api/places/} & GET, HEAD & Toate locurile, în ambele limbi, într-un singur obiect JSON.\\
-\rowa \cod{/api/health/} & GET, HEAD & \cod{{"status": "ok"}}, pentru monitorizare și pentru fluxul de reîncercare al interfeței.\\
-\bottomrule
-\end{tabularx}
-\end{table}
+API-ul are două puncte de acces, ambele doar pentru citire: \cod{/api/places/} (toate locurile, în ambele limbi) și \cod{/api/health/} (stare, pentru monitorizare). Forma răspunsului este prezentată în codul~\ref{lst:json}.
 
 \begin{lstlisting}[language=JSON,escapeinside={(*@}{@*)},caption={Forma răspunsului \texttt{GET /api/places/} (un singur loc, textele prescurtate).},label={lst:json}]
 { "places": [ {
@@ -55,10 +39,8 @@ API-ul expune două puncte de acces (tabelul~\ref{tab:api}) și răspunde la alt
 } ] }
 \end{lstlisting}
 
-Regulile câmpurilor sunt aplicate prin test: \cod{slug} unic, în format kebab-case; \cod{category} una dintre cele șapte valori; coordonatele WGS84 în interiorul orașului (latitudine 45,55--45,72, longitudine 25,45--25,70); numele și descrierea nevide în ambele limbi; \cod{openingHours} gol când programul nu se cunoaște (interfața afișează atunci textul cinstit despre verificarea la fața locului).
-
-Singura sursă a datelor este fișierul \cod{backend/places/data/places.json}, iar comanda \cod{python manage.py load_places} îl încarcă \emph{idempotent}, adică inserează sau actualizează după \cod{slug}; opțiunea \texttt{-{}-prune} șterge și locurile eliminate din fișier. Coordonatele, adresele și programul au fost căutate în OpenStreetMap (Nominatim); descrierile sunt rezumate scurte scrise manual.
+Datele locurilor sunt într-un singur fișier, \cod{backend/places/data/places.json}, încărcat în baza de date cu comanda \cod{python manage.py load_places}. Testele verifică, între altele, că fiecare loc are nume și descriere în ambele limbi și că toate coordonatele se află în interiorul orașului. Coordonatele, adresele și programul au fost căutate în OpenStreetMap; descrierile sunt rezumate scurte scrise manual.
 
 \begin{nota}[Limită cunoscută]
-Descrierile, adresa și coordonatele Universității, precum și programul Primei Școli Românești, mai au nevoie de o verificare umană a faptelor (problema \#14 din proiect). Documentația spune acest lucru deschis, în loc să prezinte datele drept sigure.
+Descrierile și programul unor obiective mai au nevoie de o verificare umană a faptelor. Documentația spune acest lucru deschis, în loc să prezinte datele drept sigure.
 \end{nota}

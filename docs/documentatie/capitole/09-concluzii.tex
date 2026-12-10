@@ -1,23 +1,20 @@
 \section{Concluzii}
 
-Proiectul a livrat o hartă 3D interactivă a Brașovului care răspunde nevoii unui turist: să găsească repede obiectivele, să înțeleagă ce sunt și să afle informațiile practice, pe orice dispozitiv și în două limbi. Pe parcursul dezvoltării au fost parcurse etapele fundamentale ale proiectării unei interfețe:
+Proiectul a livrat o hartă 3D interactivă a Brașovului care răspunde nevoii unui turist: să găsească repede obiectivele, să înțeleagă ce sunt și să afle informațiile practice, pe orice dispozitiv și în două limbi.
 
 \begin{itemize}
-  \item \textbf{Design bazat pe măsurători.} Paleta și mișcarea inițiale au fost evaluate cu cifre, iar alegerile finale au fost comparate pe alternative și verificate prin reguli care pot pica (validatorul de culori a depistat două defecte reale la prima rulare).
-  \item \textbf{Accesibilitate integrată de la început.} Categoria nu depinde doar de culoare, mișcarea redusă este citită în timp real, iar lista locurilor oferă o alternativă la hartă. Verificările automate nu găsesc nicio încălcare WCAG în patru combinații de temă și limbă.
-  \item \textbf{Arhitectură simplă și sigură.} Un frontend Angular modern și un backend doar pentru citire, cu configurare din mediu, administrare dezactivată implicit, o politică CSP testată și fără secrete în repository.
-  \item \textbf{Calitate dovedită.} 80 de teste automate, cinci verificări obligatorii la fiecare modificare și documente care spun deschis ce a rămas nerezolvat.
+  \item \textbf{Design argumentat.} Fiecare decizie vizibilă (culori, pictograme, mișcare, organizarea ecranului) a fost comparată cu alternative și verificată printr-un test sau o verificare automată.
+  \item \textbf{Accesibilitate de la început.} Categoria nu depinde doar de culoare, mișcarea redusă este respectată în timp real, iar lista locurilor oferă o alternativă la hartă.
+  \item \textbf{Arhitectură simplă și sigură.} Un frontend Angular și un backend Django doar pentru citire, cu configurare din mediu și fără secrete în repository.
+  \item \textbf{Calitate dovedită.} 80 de teste automate și cinci verificări obligatorii la fiecare modificare.
 \end{itemize}
 
-\subsection*{Limite cunoscute}
-Aplicația are limite pe care documentația le recunoaște: pinii se suprapun la zoom-ul de ansamblu (gruparea lor este planificată); nu s-a făcut încă o verificare manuală cu cititoare de ecran și nici un test cu vizitatori reali; performanța este limitată de transferul plăcilor de hartă, iar cifrele sunt măsurate pe emulare, nu pe un telefon real; descrierile și programele mai au nevoie de o verificare umană; iar o scanare de securitate independentă urmează înainte de publicarea repository-ului.
-
-\subsection*{Direcții de dezvoltare}
+\subsection*{Limite și direcții de dezvoltare}
 \begin{enumerate}[label=\textbf{\color{teal}\arabic*.}]
-  \item \textbf{Gruparea pinilor} la zoom-ul de ansamblu, care ar îmbunătăți și utilizabilitatea, și ultima problemă rămasă în Lighthouse.
-  \item \textbf{Verificare manuală cu cititoare de ecran} (NVDA, VoiceOver) și test cu vizitatori reali, pe care niciun instrument automat nu le înlocuiește.
+  \item \textbf{Gruparea pinilor} la zoom-ul de ansamblu, unde mai mulți pini se suprapun.
+  \item \textbf{Verificare manuală cu cititoare de ecran} și un test cu vizitatori reali, pe care instrumentele automate nu le înlocuiesc.
   \item \textbf{Verificarea faptelor} din descrieri și programe, plus legături către site-urile obiectivelor.
-  \item \textbf{Scanarea independentă de securitate}, înaintea publicării.
+  \item \textbf{Testarea performanței pe un telefon real} și o scanare de securitate independentă, înainte de publicarea proiectului.
 \end{enumerate}
 
-În concluzie, proiectul arată că o interfață poate fi în același timp plăcută vizual, accesibilă și bine argumentată: fiecare element vizibil are un motiv scris, o alternativă comparată și o verificare. Asta a fost miza lucrării, mai mult decât numărul de funcționalități.
+În concluzie, proiectul arată că o interfață poate fi în același timp plăcută vizual, accesibilă și bine argumentată: fiecare element vizibil are un motiv scris, o alternativă comparată și o verificare.
