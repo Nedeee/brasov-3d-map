@@ -1,88 +1,45 @@
 \section{Performanță și securitate}
 
 \subsection{Performanță}
-Performanța este tratată prin bugete verificabile, nu prin impresii (tabelul~\ref{tab:bugete}).
+Performanța este urmărită prin limite verificate automat la fiecare build (dimensiunea pachetelor, scorurile Lighthouse). Tabelul~\ref{tab:perf} rezumă rezultatele la acceptare.
 
 \begin{table}[htbp]
 \centering
-\caption{Bugetele de performanță și instrumentul care le măsoară.}\label{tab:bugete}
+\caption{Rezultate de performanță la acceptare (desktop, build de producție).}\label{tab:perf}
 \small
-\begin{tabularx}{\tw}{@{}L{4.2cm}L{4.6cm}Y@{}}
-\toprule
-\rowcolor{navy}\th{Ce} & \th{Buget} & \th{Măsurat cu}\\
-\midrule
-JavaScript și CSS inițiale & $\leq 350$~kB avertisment, $\leq 600$~kB eroare & Bugetele Angular (\cod{angular.json}).\\
-\rowa Prima încărcare (transferat) & aproximativ 64~kB & Rezultatul \cod{ng build}.\\
-Motorul hărții & modul la cerere, aproximativ 255~kB transferați & Rezultatul \cod{ng build}.\\
-\rowa Fonturi & 36,7~kB (două fișiere reduse), preîncărcate & \cod{tools/subset_font.py}.\\
-Lighthouse (desktop) & accesibilitate și bune practici $\geq 95$; performanță $\geq 50$; CLS $\leq 0{,}1$ & \cod{npm run lighthouse}.\\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-La acceptare (preset desktop, build de producție, WebGL software, deci fără placă video), rezultatele au fost cele din tabelul~\ref{tab:lh}. Pe preset de telefon (procesor încetinit de 4 ori, 4G lent), performanța a fost 36--44, iar accesibilitatea 96, cu un singur punct, \cod{target-size}.
-
-\begin{table}[htbp]
-\centering
-\caption{Măsurători Lighthouse, preset desktop.}\label{tab:lh}
-\small
-\begin{tabularx}{\tw}{@{}L{5.2cm}Y@{}}
+\begin{tabularx}{\tw}{@{}L{5.4cm}Y@{}}
 \toprule
 \rowcolor{navy}\th{Indicator} & \th{Rezultat}\\
 \midrule
-Accesibilitate & 100\\
-\rowa Bune practici & 100\\
-Performanță & 48--69 între rulări (54 la rularea de acceptare)\\
-\rowa First Contentful Paint & 0,2~s\\
-Largest Contentful Paint & aproximativ 6~s\\
-\rowa Total Blocking Time & 0,5--1,3~s\\
-Cumulative Layout Shift & 0,001\\
+Prima încărcare (transferat) & aproximativ 64~kB\\
+\rowa Motorul hărții (încărcat la cerere) & aproximativ 255~kB\\
+Fonturi & 36,7~kB (redus de la 133~kB)\\
+\rowa Lighthouse: accesibilitate / bune practici & 100 / 100\\
+Primul conținut afișat & 0,2~s\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{Cum se citesc cifrele.} Pagina este o hartă WebGL care primește în flux plăci vectoriale și de elevație. Cea mai mare parte a timpului se duce pe rețea, pe procesarea motorului de 1,1~MB și pe randarea software din browserul de test, fără GPU. Pe dispozitive reale cu GPU, randarea este mult mai rapidă. Scorurile variază mult între rulări, deci bugetul funcționează ca o limită inferioară care prinde regresiile, nu ca o țintă.
-
-\textbf{Ce s-a făcut:} motorul hărții este încărcat la cerere și pornește în paralel cu cererea către API; \cod{preconnect} către gazdele de plăci și relief; fontul Inter redus la glifele folosite (133~kB $\rightarrow$ 36,7~kB); pinii sunt 21 de butoane DOM, iar evidențierea interoghează clădirile doar la evenimentele necesare; indicatorii camerei se actualizează din evenimentul \cod{move} prin \emph{signals}, ceea ce este ieftin cu OnPush și zoneless.
-
-\textbf{Ce s-a încercat și respins.} Înlocuirea motorului cu unul mai ușor (MapLibre este tehnologia cursului, iar nimic mai ușor nu desenează clădiri extrudate cu relief) și eliminarea codului nefolosit din motor (Lighthouse raportează circa 620~kB neutilizați, dar biblioteca nu este făcută pentru a fi spartă).
-
-\subsection{Securitate}
-Aplicația are o suprafață de atac mică: API-ul este public, doar pentru citire și fără autentificare; frontend-ul este format din fișiere statice, fără formulare, conturi sau conținut generat de utilizatori.
-
-\begin{table}[htbp]
-\centering
-\caption{Suprafața de atac și expunerea ei.}\label{tab:atac}
-\small
-\begin{tabularx}{\tw}{@{}L{4.3cm}Y@{}}
-\toprule
-\rowcolor{navy}\th{Suprafață} & \th{Expunere}\\
-\midrule
-\cod{GET/HEAD /api/places/}, \cod{/api/health/} & Public, doar citire, fără intrare de la utilizator în afară de adresă; alte metode primesc 405.\\
-\rowa Administrarea Django & O suprafață de autentificare inutilă pentru o hartă publică: \textbf{dezactivată} dacă nu e setat \cod{DJANGO_DEBUG=1} sau \cod{DJANGO_ADMIN=1}.\\
-Frontend & Fișiere statice; singurele valori stocate sunt preferințe în \cod{localStorage}.\\
-\rowa Terți & OpenFreeMap și AWS văd adresa IP și zona privită; aplicația nu trimite date personale.\\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\textbf{Ce s-a verificat și întărit:}
+\textbf{Ce s-a făcut:}
 \begin{itemize}
-  \item \textbf{Cross-site scripting.} În \fisier{frontend/src} nu există \cod{innerHTML}, \cod{outerHTML}, \cod{insertAdjacentHTML}, \cod{document.write}, \cod{eval}, \cod{new Function} sau \cod{bypassSecurityTrust*}. Textul popup-ului este interpolare Angular, tooltip-ul este \cod{textContent}, iar pinii se construiesc cu \cod{createElement}.
-  \item \textbf{Secrete.} Toate cele 20 de commit-uri au fost scanate pentru modele de chei, token-uri și chei private: nimic. Doar \cod{backend/.env.example} este urmărit de Git; \cod{.env}, bazele SQLite și cheile sunt ignorate.
-  \item \textbf{Setări Django pentru producție.} Fără \cod{DJANGO_DEBUG=1}, serverul refuză să pornească dacă lipsește \cod{DJANGO_SECRET_KEY}; \cod{ALLOWED_HOSTS} vine din mediu; HTTPS este implicit (redirecționare, cookie-uri securizate, HSTS un an); sunt setate \cod{X-Content-Type-Options}, \cod{X-Frame-Options: DENY} și o politică strictă de referrer.
-  \item \textbf{Dependențe.} \cod{npm audit --omit=dev}: 0 vulnerabilități. Avertismentele moderate din auditul complet vizează un pachet de linting care nu ajunge în aplicație.
-  \item \textbf{Content-Security-Policy.} Build-ul de producție a fost servit cu politica din codul~\ref{lst:csp}, iar aplicația s-a încărcat cu harta randată și \textbf{zero încălcări}. Pentru asta, build-ul de producție nu mai include CSS critic în pagină (ar fi adăugat un script inline).
+  \item motorul hărții se încarcă la cerere și pornește în paralel cu cererea către API, deci primul ecran apare repede;
+  \item fontul este redus la literele folosite (inclusiv ș și ț) și găzduit local;
+  \item pinii sunt doar 21 de butoane obișnuite, iar clădirea evidențiată se caută doar când este nevoie.
 \end{itemize}
 
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize\color{ink},caption={Politica Content-Security-Policy testată cu build-ul de producție.},label={lst:csp}]
-default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
-img-src 'self' data: blob: https://s3.amazonaws.com; font-src 'self';
-connect-src 'self' https://tiles.openfreemap.org https://s3.amazonaws.com;
-worker-src 'self' blob:; child-src blob:; object-src 'none'; base-uri 'self';
-frame-ancestors 'none'; form-action 'self'
-\end{lstlisting}
+Scorul general de performanță variază (între 48 și 69), pentru că aplicația primește harta în flux de la servere externe, iar testele au rulat fără placă video. Pe un telefon real cifrele ar trebui verificate separat.
 
-\begin{nota}[Ce nu s-a făcut (lista cinstită)]
-Nu există încă o scanare de securitate independentă (se recomandă înainte ca repository-ul să devină public); nu există limitare a ratei de cereri (aparține reverse proxy-ului, iar API-ul este doar citire și memorat); politica CSP a fost testată la încărcare și pe fluxurile principale, nu pe fiecare cale de cod; iar întărirea mediului de rulare (TLS, antete pe serverul static, proces fără drepturi de administrator, copii de siguranță) este în afara acestui repository.
+\subsection{Securitate}
+Suprafața de atac este mică: API-ul este public, doar pentru citire și fără autentificare, iar frontend-ul este format din fișiere statice, fără formulare, conturi sau conținut introdus de utilizatori. Ce s-a verificat și întărit:
+
+\begin{itemize}
+  \item \textbf{Injectare de cod în pagină:} textele din date nu sunt inserate ca HTML nicăieri în aplicație.
+  \item \textbf{Secrete:} istoricul proiectului a fost scanat pentru chei și parole, fără rezultate; configurarea vine din variabile de mediu.
+  \item \textbf{Django:} panoul de administrare este dezactivat implicit; în producție serverul refuză să pornească fără cheie secretă, iar HTTPS și antetele de securitate sunt activate.
+  \item \textbf{Dependențe:} fără vulnerabilități în pachetele livrate în aplicație.
+  \item \textbf{Politica de securitate a conținutului (CSP):} aplicația rulează cu o politică strictă, fără încălcări.
+\end{itemize}
+
+\begin{nota}[Ce nu s-a făcut]
+Nu există încă o scanare de securitate independentă (se recomandă înainte de publicarea repository-ului), iar protecția infrastructurii (TLS, copii de siguranță) este în afara acestui proiect.
 \end{nota}

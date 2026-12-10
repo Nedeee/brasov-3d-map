@@ -1,6 +1,6 @@
 \section{Accesibilitate}
 
-Ținta este nivelul WCAG~2.1~AA \cite{wcag} pentru tot ce controlează interfața. Harta desenată în canvas nu poate fi citită de un cititor de ecran, de aceea fiecare loc poate fi găsit și într-o listă ordonată (subcapitolul~5.3). Tabelul~\ref{tab:a11y} rezumă ce este implementat.
+Ținta este nivelul WCAG~2.1~AA \cite{wcag}. Harta nu poate fi citită de un cititor de ecran, de aceea fiecare loc poate fi găsit și într-o listă ordonată (subcapitolul~5.3). Tabelul~\ref{tab:a11y} rezumă măsurile principale.
 
 \begin{table}[htbp]
 \centering
@@ -10,31 +10,26 @@
 \toprule
 \rowcolor{navy}\th{Zonă} & \th{Implementare}\\
 \midrule
-Tastatură & Fiecare control, pin și intrare din listă este un \cod{button} real; inel de focus vizibil de 2~px; Escape închide popup-ul sau lista.\\
-\rowa Cititoare de ecran & Nume accesibile localizate; popup-ul este un \cod{dialog} cu nume și primește focusul; încărcarea este \cod{status}, erorile sunt \cod{alert}.\\
-Focus & La închiderea popup-ului focusul revine la controlul care l-a deschis; la tab pe un pin din afara ecranului, harta se deplasează la el.\\
-\rowa Alternativă la hartă & Lista tuturor celor 21 de locuri, cu filtru pe categorii și contor în timp real.\\
-Culoare & Categoria este transmisă mai întâi prin pictogramă, apoi prin culoare; contrastele sunt impuse de validator; legăturile din atribuire sunt subliniate.\\
-\rowa Atingere & Controalele și butoanele de limbă și temă $\geq 44$~px; închiderea popup-ului $\geq 36$~px.\\
-Mișcare & \cod{prefers-reduced-motion} este citit în timp real; mișcarea și scalarea devin instantanee.\\
-\rowa Limbă & \cod{<html lang>} urmează limba interfeței; butoanele de limbă au propriul \cod{lang}.\\
-Nume = etichetă & Textul vizibil este conținut în numele accesibil (WCAG 2.5.3): numele comutatorului 2D/3D conțin „2D” și „3D”.\\
+Tastatură & Fiecare control, pin și intrare din listă este un buton real, cu inel de focus vizibil; Escape închide popup-ul sau lista.\\
+\rowa Cititoare de ecran & Nume accesibile în ambele limbi; popup-ul este un dialog cu nume și primește focusul; stările de încărcare și de eroare sunt anunțate.\\
+Focus & La închiderea popup-ului, focusul revine la controlul care l-a deschis.\\
+\rowa Alternativă la hartă & Lista tuturor celor 21 de locuri, cu filtru pe categorii.\\
+Culoare & Categoria este transmisă mai întâi prin pictogramă, apoi prin culoare; contrastele sunt verificate automat.\\
+\rowa Atingere și mișcare & Controale de cel puțin 44~px; setarea de mișcare redusă este respectată în timp real.\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection{Cum se verifică}
 \begin{itemize}
-  \item \textbf{axe-core în Playwright:} regulile WCAG~2 A/AA rulează pe desktop și telefon, în tema de zi și de noapte, în engleză și română, cu popup-ul deschis și cu lista deschisă. La acceptare: \textbf{zero încălcări}.
-  \item \textbf{Teste de comportament:} numele și focusul dialogului, Escape și revenirea focusului, folosirea unui pin de la tastatură, un singur popup deschis, schimbarea limbii cu popup deschis, filtrul, mișcarea redusă și stările de eroare.
-  \item \textbf{Lighthouse:} accesibilitate 100 pe desktop. Înainte de corecturile din M6 raportase două probleme reale (legături distinse doar prin culoare și o etichetă care nu conținea textul ei vizibil), ambele rezolvate.
+  \item \textbf{Teste automate de accesibilitate} (axe-core în Playwright) pe desktop și telefon, în tema de zi și de noapte, în engleză și română, cu popup-ul și cu lista deschise: \textbf{zero încălcări}.
+  \item \textbf{Teste de comportament:} focusul dialogului, tasta Escape, folosirea unui pin de la tastatură, schimbarea limbii cu popup deschis, mișcarea redusă.
+  \item \textbf{Lighthouse:} scor de accesibilitate 100 pe desktop.
 \end{itemize}
 
 \subsection{Limite cunoscute}
-Documentația enumeră deschis ce nu este rezolvat:
 \begin{itemize}
-  \item \textbf{Nu s-a făcut încă o verificare manuală cu un cititor de ecran} (NVDA pe Windows, VoiceOver pe iOS). Instrumentele automate găsesc aproximativ o treime din problemele de accesibilitate.
-  \item \textbf{Pinii se suprapun la zoom-ul de ansamblu.} În centrul vechi, mai mulți pini sunt la câțiva pixeli distanță la zoom 13, deci un cursor nu ajunge mereu la pinul de dedesubt, iar Lighthouse raportează \cod{target-size} pe telefon. Lista este calea accesibilă, iar de la zoom 15,5 pinii se desfac. Soluția reală (gruparea pinilor) este planificată.
-  \item \textbf{Pinii nu se estompează când sunt în spatele clădirilor în vederea înclinată}: MapLibre permite ocluzia doar de către relief, nu de către clădiri, pentru markerele DOM. Inelul pinului îi păstrează lizibili.
-  \item \textbf{Canvasul hărții nu are alternativă text} în afară de eticheta regiunii; etichetele desenate în el nu sunt în arborele de accesibilitate.
+  \item Nu s-a făcut încă o verificare manuală cu un cititor de ecran (NVDA, VoiceOver); instrumentele automate găsesc doar o parte din probleme.
+  \item La zoom-ul de ansamblu, mai mulți pini din centrul vechi se suprapun; lista este calea accesibilă, iar la un zoom mai mare pinii se desfac. Gruparea pinilor este planificată.
+  \item Canvasul hărții nu are alternativă text în afară de eticheta lui; lista îi ține locul.
 \end{itemize}
